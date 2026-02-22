@@ -3,14 +3,25 @@ import { Platform } from "react-native";
 const QURAN_API_BASE = "https://api.quran.com/api/v4";
 const AUDIO_CDN_BASE = "https://verses.quran.com";
 
-// Popular reciters
+// Expanded reciters list (15+ reciters)
 export const RECITERS = [
-  { id: 7, name: "Mishari Rashid al-Afasy", style: "murattal" },
-  { id: 1, name: "AbdulBaset AbdulSamad (Mujawwad)", style: "mujawwad" },
-  { id: 2, name: "AbdulBaset AbdulSamad (Murattal)", style: "murattal" },
-  { id: 3, name: "Abdur-Rahman as-Sudais", style: "murattal" },
-  { id: 6, name: "Mahmoud Khalil Al-Husary", style: "murattal" },
-  { id: 4, name: "Abu Bakr al-Shatri", style: "murattal" },
+  // Existing reciters
+  { id: 7, name: "Mishari Rashid al-Afasy", nameAr: "مشاري العفاسي", style: "murattal" },
+  { id: 1, name: "AbdulBaset AbdulSamad (Mujawwad)", nameAr: "عبدالباسط عبدالصمد (مجوّد)", style: "mujawwad" },
+  { id: 2, name: "AbdulBaset AbdulSamad (Murattal)", nameAr: "عبدالباسط عبدالصمد (مرتّل)", style: "murattal" },
+  { id: 3, name: "Abdur-Rahman as-Sudais", nameAr: "عبدالرحمن السديس", style: "murattal" },
+  { id: 6, name: "Mahmoud Khalil Al-Husary", nameAr: "محمود خليل الحصري", style: "murattal" },
+  { id: 4, name: "Abu Bakr al-Shatri", nameAr: "أبو بكر الشاطري", style: "murattal" },
+  // New reciters
+  { id: 5, name: "Maher Al-Muaiqly", nameAr: "ماهر المعيقلي", style: "murattal" },
+  { id: 9, name: "Sa'ad Al-Ghamdi", nameAr: "سعد الغامدي", style: "murattal" },
+  { id: 8, name: "Al-Minshawi (Murattal)", nameAr: "محمد صديق المنشاوي", style: "murattal" },
+  { id: 10, name: "Ahmad Al-Ajmi", nameAr: "أحمد العجمي", style: "murattal" },
+  { id: 11, name: "Al-Husary (Muallim)", nameAr: "الحصري (معلّم)", style: "muallim" },
+  { id: 12, name: "Abdullah Basfar", nameAr: "عبدالله بصفر", style: "murattal" },
+  { id: 13, name: "Yasser Al-Dosari", nameAr: "ياسر الدوسري", style: "murattal" },
+  { id: 14, name: "Hani Ar-Rifai", nameAr: "هاني الرفاعي", style: "murattal" },
+  { id: 15, name: "Nasser Al-Qatami", nameAr: "ناصر القطامي", style: "murattal" },
 ] as const;
 
 export type ReciterId = (typeof RECITERS)[number]["id"];
@@ -280,3 +291,29 @@ export async function isPlaying(): Promise<boolean> {
   }
   return false;
 }
+
+// Set playback speed (0.5x to 2.0x)
+export function setPlaybackSpeed(speed: number): void {
+  const clampedSpeed = Math.max(0.25, Math.min(2.0, speed));
+  if (webAudio) {
+    webAudio.playbackRate = clampedSpeed;
+    console.log(`Playback speed set to ${clampedSpeed}x`);
+  }
+}
+
+// Get current playback speed
+export function getPlaybackSpeed(): number {
+  return webAudio?.playbackRate || 1.0;
+}
+
+// Seek to position (in milliseconds)
+export function seekTo(positionMs: number): void {
+  if (webAudio) {
+    webAudio.currentTime = positionMs / 1000;
+    console.log(`Seeked to ${positionMs}ms`);
+  }
+}
+
+// Available playback speeds
+export const PLAYBACK_SPEEDS = [0.5, 0.75, 1.0, 1.25, 1.5, 2.0] as const;
+export type PlaybackSpeed = typeof PLAYBACK_SPEEDS[number];

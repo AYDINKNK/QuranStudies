@@ -5,6 +5,7 @@ export default function QuranLayout() {
     <Stack screenOptions={{ headerShown: false }}>
       <Stack.Screen name="index" />
       <Stack.Screen name="[surahId]" />
+      <Stack.Screen name="tajweed-guide" />
     </Stack>
   );
 }

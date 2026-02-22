@@ -17,6 +17,10 @@ import { useAudioPlayer, useWordHighlight } from "../../../src/hooks";
 import { Magnifier, WordHighlightVerse } from "../../../src/components/Magnifier";
 import { WordData } from "../../../src/services/wordTimingService";
 import { Ionicons } from "@expo/vector-icons";
+import { TajweedText, TajweedLegend } from "../../../src/components/quran/TajweedText";
+import { BookmarkButton } from "../../../src/components/bookmarks/BookmarkButton";
+import { useSettingsStore } from "../../../src/stores/settingsStore";
+import { useVerseTracking } from "../../../src/hooks/useVerseTracking";
 
 interface ThemeColors {
   background: string;
@@ -36,12 +40,15 @@ function VerseCard({
   showElmalili,
   showHaleem,
   showClearQuran,
-  showStudyQuran,
+  showTajweed,
   isPlaying,
   isCurrentVerse,
   onPlayPress,
   words,
   currentWordIndex,
+  surahId,
+  arabicFont,
+  arabicFontSize,
 }: {
   verse: Verse;
   theme: ThemeColors;
@@ -50,12 +57,15 @@ function VerseCard({
   showElmalili: boolean;
   showHaleem: boolean;
   showClearQuran: boolean;
-  showStudyQuran: boolean;
+  showTajweed: boolean;
   isPlaying: boolean;
   isCurrentVerse: boolean;
   onPlayPress: () => void;
   words?: WordData[];
   currentWordIndex?: number;
+  surahId: number;
+  arabicFont: string;
+  arabicFontSize: number;
 }) {
   const showWordHighlight = isCurrentVerse && isPlaying && words && words.length > 0;
 
@@ -93,9 +103,18 @@ function VerseCard({
             />
           </Pressable>
         </View>
-        <Text style={[styles.verseMeta, { color: theme.textSecondary }]}>
-          Sayfa {verse.pageNumber} • Cüz {verse.juzNumber}
-        </Text>
+        <View style={styles.verseHeaderRight}>
+          <Text style={[styles.verseMeta, { color: theme.textSecondary }]}>
+            Sayfa {verse.pageNumber} • Cüz {verse.juzNumber}
+          </Text>
+          <BookmarkButton
+            surahId={surahId}
+            ayahNumber={verse.verseNumber}
+            primaryColor={theme.primary}
+            textColor={theme.textSecondary}
+            size={20}
+          />
+        </View>
       </View>
 
       {showWordHighlight ? (
@@ -104,8 +123,17 @@ function VerseCard({
           currentWordIndex={currentWordIndex ?? -1}
           theme={theme}
         />
+      ) : showTajweed ? (
+        <TajweedText
+          text={verse.textArabic}
+          fontSize={arabicFontSize}
+          fontFamily={arabicFont}
+          textColor={theme.text}
+          enabled={true}
+          style={styles.arabicText}
+        />
       ) : (
-        <Text style={[styles.arabicText, { color: theme.text }]} selectable>
+        <Text style={[styles.arabicText, { color: theme.text, fontFamily: arabicFont, fontSize: arabicFontSize, lineHeight: arabicFontSize * 2.2 }]} selectable>
           {verse.textArabic}
         </Text>
       )}
@@ -160,16 +188,6 @@ function VerseCard({
         </View>
       )}
 
-      {showStudyQuran && verse.translationStudyQuran && (
-        <View style={styles.translationSection}>
-          <Text style={[styles.translationLabel, { color: theme.primary }]}>
-            Study Quran
-          </Text>
-          <Text style={[styles.translationText, { color: theme.textSecondary }]} selectable>
-            {verse.translationStudyQuran}
-          </Text>
-        </View>
-      )}
     </View>
   );
 }
@@ -185,13 +203,14 @@ function GroupedDiyanetVerseCard({
   showElmalili,
   showHaleem,
   showClearQuran,
-  showStudyQuran,
   isPlaying,
   currentVerseKey,
   onPlayPress,
   getWordsForVerse,
   currentVerseWords,
   currentWordIndex,
+  arabicFont,
+  arabicFontSize,
 }: {
   verses: Verse[];
   allVerses: Verse[];
@@ -202,13 +221,14 @@ function GroupedDiyanetVerseCard({
   showElmalili: boolean;
   showHaleem: boolean;
   showClearQuran: boolean;
-  showStudyQuran: boolean;
   isPlaying: boolean;
   currentVerseKey: string | null;
   onPlayPress: (verseKey: string) => void;
   getWordsForVerse: (verseNumber: number) => WordData[];
   currentVerseWords?: WordData[];
   currentWordIndex?: number;
+  arabicFont: string;
+  arabicFontSize: number;
 }) {
   // Get all verses in the range
   const groupedVerses = allVerses.filter(
@@ -278,7 +298,7 @@ function GroupedDiyanetVerseCard({
                 theme={theme}
               />
             ) : (
-              <Text style={[styles.arabicText, { color: theme.text }]} selectable>
+              <Text style={[styles.arabicText, { color: theme.text, fontFamily: arabicFont, fontSize: arabicFontSize, lineHeight: arabicFontSize * 2.2 }]} selectable>
                 {verse.textArabic}
               </Text>
             )}
@@ -323,16 +343,6 @@ function GroupedDiyanetVerseCard({
               </View>
             )}
 
-            {showStudyQuran && verse.translationStudyQuran && (
-              <View style={styles.translationSection}>
-                <Text style={[styles.translationLabel, { color: theme.primary }]}>
-                  Study Quran
-                </Text>
-                <Text style={[styles.translationText, { color: theme.textSecondary }]} selectable>
-                  {verse.translationStudyQuran}
-                </Text>
-              </View>
-            )}
           </View>
         );
       })}
@@ -517,9 +527,20 @@ export default function SurahDetailScreen() {
   const [showElmalili, setShowElmalili] = useState(false);
   const [showHaleem, setShowHaleem] = useState(false);
   const [showClearQuran, setShowClearQuran] = useState(false);
-  const [showStudyQuran, setShowStudyQuran] = useState(false);
+
+  const showTajweed = useSettingsStore((s) => s.showTajweed);
+  const setShowTajweed = useSettingsStore((s) => s.setShowTajweed);
+  const arabicFont = useSettingsStore((s) => s.arabicFont);
+  const arabicFontSize = useSettingsStore((s) => s.arabicFontSize);
 
   const surah = surahs.find((s) => s.id === parseInt(surahId || "1"));
+
+  // Verse tracking for reading progress
+  const { onVerseLayout, onContentScroll: onTrackingScroll } = useVerseTracking({
+    context: "quran",
+    surahId: surah?.id || 1,
+    surahName: surah?.nameTurkish || "",
+  });
 
   const {
     isPlaying,
@@ -546,6 +567,8 @@ export default function SurahDetailScreen() {
     playbackPositionMs: progress,
     isPlaying,
   });
+
+  const readingMaxWidth = useSettingsStore((s) => s.readingMaxWidth);
 
   const theme: ThemeColors = isDark
     ? {
@@ -692,19 +715,42 @@ export default function SurahDetailScreen() {
           inactiveColor={theme.textSecondary}
         />
         <ToggleButton
-          label="SQ"
-          isActive={showStudyQuran}
-          onPress={() => setShowStudyQuran(!showStudyQuran)}
-          activeColor={theme.primary}
+          label="Tecvid"
+          isActive={showTajweed}
+          onPress={() => setShowTajweed(!showTajweed)}
+          activeColor="#E53E3E"
           inactiveColor={theme.textSecondary}
+          borderColor="#E53E3E"
         />
+        <Pressable
+          style={({ pressed }) => [
+            styles.tajweedInfoButton,
+            pressed && { opacity: 0.6 },
+          ]}
+          onPress={() => router.push("/(tabs)/quran/tajweed-guide")}
+          accessibilityRole="button"
+          accessibilityLabel="Tecvid rehberi"
+          hitSlop={8}
+        >
+          <Ionicons name="information-circle-outline" size={22} color="#E53E3E" />
+        </Pressable>
       </ScrollView>
 
+      {/* Tajweed Legend */}
+      {showTajweed && (
+        <View style={[styles.tajweedLegendBar, { backgroundColor: theme.cardBackground }]}>
+          <TajweedLegend compact />
+        </View>
+      )}
+
       <ScrollView
-        contentContainerStyle={styles.content}
+        contentContainerStyle={[styles.content, { alignItems: "center" }]}
         showsVerticalScrollIndicator={true}
         style={styles.scrollView}
+        onScroll={onTrackingScroll}
+        scrollEventThrottle={200}
       >
+        <View style={{ width: "100%", maxWidth: readingMaxWidth }}>
         <View
           style={[styles.surahHeader, { backgroundColor: theme.cardBackground }]}
         >
@@ -778,7 +824,7 @@ export default function SurahDetailScreen() {
                   { backgroundColor: theme.cardBackground },
                 ]}
               >
-                <Text style={[styles.bismillahText, { color: theme.text }]}>
+                <Text style={[styles.bismillahText, { color: theme.text, fontFamily: arabicFont, fontSize: arabicFontSize, lineHeight: arabicFontSize * 2.2 }]}>
                   بِسْمِ ٱللَّهِ ٱلرَّحْمَـٰنِ ٱلرَّحِيمِ
                 </Text>
               </View>
@@ -813,13 +859,14 @@ export default function SurahDetailScreen() {
                         showElmalili={showElmalili}
                         showHaleem={showHaleem}
                         showClearQuran={showClearQuran}
-                        showStudyQuran={showStudyQuran}
                         isPlaying={isPlaying}
                         currentVerseKey={currentVerseKey}
                         onPlayPress={handlePlayVerse}
                         getWordsForVerse={getWordsForVerse}
                         currentVerseWords={currentVerseWords}
                         currentWordIndex={currentWordIndex}
+                        arabicFont={arabicFont}
+                        arabicFontSize={arabicFontSize}
                       />
                     );
                   }
@@ -838,12 +885,15 @@ export default function SurahDetailScreen() {
                       showElmalili={showElmalili}
                       showHaleem={showHaleem}
                       showClearQuran={showClearQuran}
-                      showStudyQuran={showStudyQuran}
+                      showTajweed={showTajweed}
                       isPlaying={isPlaying}
                       isCurrentVerse={isCurrentVerse}
                       onPlayPress={() => handlePlayVerse(verse.verseKey)}
                       words={verseWords}
                       currentWordIndex={isCurrentVerse ? currentWordIndex : -1}
+                      surahId={surah.id}
+                      arabicFont={arabicFont}
+                      arabicFontSize={arabicFontSize}
                     />
                   );
                 });
@@ -864,12 +914,15 @@ export default function SurahDetailScreen() {
                     showElmalili={showElmalili}
                     showHaleem={showHaleem}
                     showClearQuran={showClearQuran}
-                    showStudyQuran={showStudyQuran}
+                    showTajweed={showTajweed}
                     isPlaying={isPlaying}
                     isCurrentVerse={isCurrentVerse}
                     onPlayPress={() => handlePlayVerse(verse.verseKey)}
                     words={verseWords}
                     currentWordIndex={isCurrentVerse ? currentWordIndex : -1}
+                    surahId={surah.id}
+                    arabicFont={arabicFont}
+                    arabicFontSize={arabicFontSize}
                   />
                 );
               })
@@ -927,6 +980,7 @@ export default function SurahDetailScreen() {
           ) : (
             <View style={styles.navPlaceholder} />
           )}
+        </View>
         </View>
       </ScrollView>
 
@@ -1124,9 +1178,7 @@ const styles = StyleSheet.create({
     alignItems: "center",
   },
   bismillahText: {
-    fontSize: 28,
     textAlign: "center",
-    lineHeight: 48,
     letterSpacing: 0.5,
   },
   verseCard: {
@@ -1179,16 +1231,29 @@ const styles = StyleSheet.create({
     opacity: 0.8,
     transform: [{ scale: 0.96 }],
   },
+  verseHeaderRight: {
+    flexDirection: "row",
+    alignItems: "center",
+    gap: 4,
+  },
   verseMeta: {
     fontSize: 14,
     fontWeight: "500",
   },
+  tajweedLegendBar: {
+    paddingHorizontal: spacing.md,
+    paddingVertical: spacing.xs,
+    borderBottomWidth: 1,
+    borderBottomColor: "rgba(128, 128, 128, 0.1)",
+  },
+  tajweedInfoButton: {
+    justifyContent: "center",
+    alignItems: "center",
+    paddingHorizontal: 4,
+  },
   arabicText: {
-    fontSize: 28,
-    lineHeight: 56,
     textAlign: "right",
     marginBottom: spacing.lg,
-    fontFamily: "System",
     letterSpacing: 0.5,
   },
   transliterationText: {

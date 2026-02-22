@@ -18,15 +18,15 @@ app/                    # Expo Router screens (file-based routing)
 │   ├── tefsir/        # Tefsir ekranları
 │   └── settings/      # Ayarlar
 src/
-├── components/        # Reusable components (Magnifier, Flashcard...)
+├── components/        # Reusable components (Magnifier, Flashcard, LastReadCard...)
 ├── data/             # JSON veri dosyaları
-│   ├── quran/        # Çeviriler ve tefsirler (arabic, turkish, english, haleem, clearquran, studyquran, kuranyolu_commentary)
+│   ├── quran/        # Çeviriler ve tefsirler (arabic, turkish, english, haleem, clearquran, studyquran, kuranyolu, sabuni, derveze)
 │   ├── quran-master/ # Surah-by-surah word timing data (surah-001.json - surah-114.json)
 │   └── learning/     # Kelime listeleri (words_300, twogram, threegram)
 ├── services/         # API ve veri servisleri
-├── stores/           # Zustand state stores
-├── hooks/            # Custom hooks (useAudioPlayer, useWordHighlight)
-├── types/            # TypeScript type definitions
+├── stores/           # Zustand state stores (settings, quran, learning, hifz, program, tefsir, readingProgress)
+├── hooks/            # Custom hooks (useAudioPlayer, useWordHighlight, useAppTheme, useVerseTracking)
+├── types/            # TypeScript type definitions (reading.ts: ReadingContext, LastReadPosition, etc.)
 └── theme/            # Design system (colors, typography, spacing)
 ```
 
@@ -64,9 +64,17 @@ Lokal JSON yükleyici - 8 çeviri destekler
 - `getCardsForReview(category, limit)`: Due kartları
 
 ### settingsStore.ts
-- theme, fontSize, languages
+- theme ("light" | "dark" | "sepia" | "system"), fontSize, languages
 - playbackSpeed, repeatMode
 - dailyGoal, hapticFeedback
+- commentaryFontSize, commentaryLineHeight, paragraphSpacing, readingMaxWidth
+
+### readingProgressStore.ts
+- lastQuranPosition, lastTefsirPosition (son kalınan yer)
+- activeSession (devam eden okuma oturumu)
+- sessions (tamamlanan oturumlar, son 200)
+- quranPlan, tefsirPlan (günlük okuma planları)
+- Auto-tracking: useVerseTracking hook ile scroll → ayet eşleme
 
 ## Translations Available
 | Key | Language | Source |
@@ -81,6 +89,8 @@ Lokal JSON yükleyici - 8 çeviri destekler
 | commentaryKuranYolu | Turkish | Kur'an Yolu Tefsiri (Diyanet) |
 | translationHayrat | Turkish | Hayrat Neşriyat Meali |
 | commentaryHayrat | Turkish | Risale-i Nur Külliyatı |
+| commentarySabuni | Turkish | Safvetü't-Tefâsîr (Sâbûnî) |
+| commentaryDerveze | Turkish | et-Tefsîru'l-Hadîs (Derveze) |
 
 ## Learning Module
 SM-2 Spaced Repetition algoritması kullanır

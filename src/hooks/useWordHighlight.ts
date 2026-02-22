@@ -19,7 +19,10 @@ interface WordHighlightState {
   surahData: SurahWordData | null;
   currentVerseWords: WordData[];
   currentWordIndex: number;
+  previousWordIndex: number;
   currentWord: WordData | null;
+  totalWords: number;
+  progressPercent: number;
   error: string | null;
 }
 
@@ -34,7 +37,10 @@ export function useWordHighlight({
     surahData: null,
     currentVerseWords: [],
     currentWordIndex: -1,
+    previousWordIndex: -1,
     currentWord: null,
+    totalWords: 0,
+    progressPercent: 0,
     error: null,
   });
 
@@ -83,7 +89,10 @@ export function useWordHighlight({
         ...prev,
         currentVerseWords: [],
         currentWordIndex: -1,
+        previousWordIndex: -1,
         currentWord: null,
+        totalWords: 0,
+        progressPercent: 0,
       }));
       return;
     }
@@ -103,7 +112,10 @@ export function useWordHighlight({
       ...prev,
       currentVerseWords: words,
       currentWordIndex: -1,
+      previousWordIndex: -1,
       currentWord: null,
+      totalWords: words.length,
+      progressPercent: 0,
     }));
   }, [state.surahData, currentVerseKey]);
 
@@ -116,10 +128,17 @@ export function useWordHighlight({
     const wordIndex = findCurrentWordIndex(state.currentVerseWords, playbackPositionMs);
 
     if (wordIndex !== state.currentWordIndex) {
+      const total = state.currentVerseWords.length;
+      const progress = total > 0 && wordIndex >= 0
+        ? Math.round(((wordIndex + 1) / total) * 100)
+        : 0;
+
       setState(prev => ({
         ...prev,
+        previousWordIndex: prev.currentWordIndex,
         currentWordIndex: wordIndex,
         currentWord: wordIndex >= 0 ? prev.currentVerseWords[wordIndex] : null,
+        progressPercent: progress,
       }));
     }
   }, [playbackPositionMs, isPlaying, state.currentVerseWords, state.currentWordIndex]);
@@ -140,7 +159,10 @@ export function useWordHighlight({
       ...prev,
       currentVerseWords: [],
       currentWordIndex: -1,
+      previousWordIndex: -1,
       currentWord: null,
+      totalWords: 0,
+      progressPercent: 0,
     }));
   }, []);
 

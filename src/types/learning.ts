@@ -2,13 +2,32 @@
 
 export type SupportedLanguage = "en" | "tr" | "ur" | "hi" | "id" | "bn" | "ru";
 
-export type LearningCategory = "words" | "twogram" | "threegram";
+export type LearningCategory = "words" | "twogram" | "threegram" | "roots";
 
 export interface VocabularyWord {
   id: string;
   arabic: string;
   frequency: number;
   translations: Record<SupportedLanguage, string>;
+  root?: string; // Root letters (e.g. "ك ت ب")
+  pattern?: string; // Morphological pattern (e.g. "فَعَلَ")
+  pos?: string; // Part of speech (noun, verb, particle, etc.)
+  exampleVerse?: string; // Example verse key (e.g. "2:255")
+}
+
+export interface RootWord {
+  id: string;
+  root: string; // Root letters (e.g. "ك ت ب")
+  meaning: string; // Primary meaning
+  frequency: number; // Total occurrences in Quran
+  derivedForms: Array<{
+    arabic: string;
+    translation: string;
+    pattern: string;
+    occurrences: number;
+  }>;
+  translations: Record<SupportedLanguage, string>;
+  exampleVerses: string[]; // Verse keys
 }
 
 export interface Phrase {
@@ -19,7 +38,7 @@ export interface Phrase {
   translations: Record<SupportedLanguage, string>;
 }
 
-export type LearningItem = VocabularyWord | Phrase;
+export type LearningItem = VocabularyWord | Phrase | RootWord;
 
 // Spaced Repetition (SM-2 Algorithm)
 export type ReviewQuality = 0 | 1 | 2 | 3 | 4 | 5;

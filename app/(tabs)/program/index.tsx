@@ -4,7 +4,6 @@ import {
   Text,
   StyleSheet,
   ScrollView,
-  useColorScheme,
   Pressable,
   Modal,
   TextInput,
@@ -15,6 +14,8 @@ import { Ionicons } from "@expo/vector-icons";
 import { colors, typography, spacing } from "../../../src/theme";
 import { useProgramStore } from "../../../src/stores/programStore";
 import { useLearningStore } from "../../../src/stores";
+import { useAppTheme } from "../../../src/hooks";
+import { useReadingProgressStore } from "../../../src/stores/readingProgressStore";
 import type { VocabularyWord } from "../../../src/types";
 import { surahs } from "../../../src/data/surahs";
 
@@ -37,9 +38,21 @@ interface ThemeColors {
 
 const DAY_NAMES = ["Paz", "Pzt", "Sal", "Car", "Per", "Cum", "Cmt"];
 
+// Helper: relative time in Turkish
+function getRelativeTime(timestamp: number): string {
+  const diff = Date.now() - timestamp;
+  const minutes = Math.floor(diff / 60000);
+  if (minutes < 1) return "az önce";
+  if (minutes < 60) return `${minutes} dk önce`;
+  const hours = Math.floor(minutes / 60);
+  if (hours < 24) return `${hours} saat önce`;
+  const days = Math.floor(hours / 24);
+  if (days === 1) return "dün";
+  return `${days} gün önce`;
+}
+
 export default function ProgramScreen() {
-  const colorScheme = useColorScheme();
-  const isDark = colorScheme === "dark";
+  const appTheme = useAppTheme();
   const [showWordPopup, setShowWordPopup] = useState(false);
   const [showGoalModal, setShowGoalModal] = useState(false);
   const [goalInput, setGoalInput] = useState("10");
@@ -53,22 +66,15 @@ export default function ProgramScreen() {
   } = useProgramStore();
 
   const { cardProgress, getCardsForReview, todayReviewed, streak: learningStreak } = useLearningStore();
+  const { getTodayStats, sessions: allSessions } = useReadingProgressStore();
 
-  const theme: ThemeColors = isDark
-    ? {
-        background: colors.neutral[900],
-        text: colors.neutral[50],
-        textSecondary: colors.neutral[400],
-        card: colors.neutral[800],
-        border: colors.neutral[700],
-      }
-    : {
-        background: colors.neutral[0],
-        text: colors.neutral[900],
-        textSecondary: colors.neutral[600],
-        card: colors.neutral[50],
-        border: colors.neutral[200],
-      };
+  const theme: ThemeColors = {
+    background: appTheme.colors.background,
+    text: appTheme.colors.text,
+    textSecondary: appTheme.colors.textSecondary,
+    card: appTheme.colors.cardBackground,
+    border: appTheme.colors.border,
+  };
 
   const today = new Date().toISOString().split("T")[0];
   const todayProgress = getProgressForDate(today);
@@ -184,6 +190,86 @@ export default function ProgramScreen() {
             </Text>
           </View>
         </View>
+
+        {/* Auto-tracked Reading Summary */}
+        {(() => {
+          const todayAutoStats = getTodayStats();
+          if (todayAutoStats.totalVerses > 0 || todayAutoStats.totalMinutes > 0) {
+            const quranSessions = todayAutoStats.sessions.filter(s => s.context === "quran");
+            const tefsirSessions = todayAutoStats.sessions.filter(s => s.context === "tefsir");
+            const quranVerses = quranSessions.reduce((s, x) => s + x.verseCount, 0);
+            const tefsirVerses = tefsirSessions.reduce((s, x) => s + x.verseCount, 0);
+            return (
+              <View style={[styles.todayCard, { backgroundColor: theme.card }]}>
+                <Text style={[styles.sectionTitle, { color: theme.text }]}>
+                  Bugünün Özeti
+                </Text>
+                <View style={styles.autoStatsRow}>
+                  <View style={styles.autoStatItem}>
+                    <Ionicons name="book-outline" size={18} color={colors.primary[500]} />
+                    <Text style={[styles.autoStatValue, { color: theme.text }]}>
+                      {quranVerses} ayet
+                    </Text>
+                    <Text style={[styles.autoStatLabel, { color: theme.textSecondary }]}>
+                      Kur'an
+                    </Text>
+                  </View>
+                  <View style={styles.autoStatItem}>
+                    <Ionicons name="document-text-outline" size={18} color={colors.secondary[500]} />
+                    <Text style={[styles.autoStatValue, { color: theme.text }]}>
+                      {tefsirVerses} ayet
+                    </Text>
+                    <Text style={[styles.autoStatLabel, { color: theme.textSecondary }]}>
+                      Tefsir
+                    </Text>
+                  </View>
+                  <View style={styles.autoStatItem}>
+                    <Ionicons name="time-outline" size={18} color={colors.warning} />
+                    <Text style={[styles.autoStatValue, { color: theme.text }]}>
+                      {todayAutoStats.totalMinutes} dk
+                    </Text>
+                    <Text style={[styles.autoStatLabel, { color: theme.textSecondary }]}>
+                      Toplam
+                    </Text>
+                  </View>
+                </View>
+              </View>
+            );
+          }
+          return null;
+        })()}
+
+        {/* Son Okumalar (last 5 auto-tracked sessions) */}
+        {allSessions.length > 0 && (
+          <View style={[styles.todayCard, { backgroundColor: theme.card }]}>
+            <Text style={[styles.sectionTitle, { color: theme.text }]}>
+              Son Okumalar
+            </Text>
+            {allSessions.slice(0, 5).map((session) => (
+              <View key={session.id} style={styles.recentSessionRow}>
+                <Ionicons
+                  name={session.context === "quran" ? "book-outline" : "document-text-outline"}
+                  size={16}
+                  color={session.context === "quran" ? colors.primary[500] : colors.secondary[500]}
+                />
+                <Text style={[styles.recentSessionText, { color: theme.text }]} numberOfLines={1}>
+                  {session.surahName} {session.startVerse}-{session.endVerse}
+                </Text>
+                {session.tefsirSource && (
+                  <Text style={[styles.recentSessionMeta, { color: theme.textSecondary }]}>
+                    {session.tefsirSource}
+                  </Text>
+                )}
+                <Text style={[styles.recentSessionMeta, { color: theme.textSecondary }]}>
+                  {Math.round(session.durationSeconds / 60)} dk
+                </Text>
+                <Text style={[styles.recentSessionMeta, { color: theme.textSecondary }]}>
+                  {getRelativeTime(session.endedAt)}
+                </Text>
+              </View>
+            ))}
+          </View>
+        )}
 
         {/* Current Word Card */}
         <Pressable
@@ -345,6 +431,48 @@ export default function ProgramScreen() {
             })}
           </View>
         </View>
+
+        {/* Daily Reading Plan */}
+        {(() => {
+          const { quranPlan, setDailyPlan, clearPlan } = useReadingProgressStore.getState();
+          const plan = quranPlan;
+          if (plan && plan.isActive) {
+            const planSurahName = getSurahName(plan.nextSurahId);
+            return (
+              <View style={[styles.todayCard, { backgroundColor: theme.card }]}>
+                <View style={styles.goalHeader}>
+                  <Text style={[styles.sectionTitle, { color: theme.text, marginBottom: 0 }]}>
+                    Günlük Okuma Planı
+                  </Text>
+                  <Pressable onPress={() => clearPlan("quran")}>
+                    <Ionicons name="close-circle-outline" size={20} color={theme.textSecondary} />
+                  </Pressable>
+                </View>
+                <View style={{ marginTop: spacing.sm, gap: 6 }}>
+                  <Text style={[{ fontSize: 14, color: theme.textSecondary }]}>
+                    Hedef: Günde {plan.targetVersesPerDay} ayet
+                  </Text>
+                  <Text style={[{ fontSize: 14, color: theme.text, fontWeight: "500" }]}>
+                    Sıradaki: {planSurahName} {plan.nextVerseNumber}. ayet
+                  </Text>
+                </View>
+                <Pressable
+                  style={[styles.modalButton, { backgroundColor: colors.primary[500], marginTop: spacing.md }]}
+                  onPress={() => {
+                    router.push({
+                      pathname: "/(tabs)/quran/[surahId]" as any,
+                      params: { surahId: plan.nextSurahId.toString() },
+                    });
+                  }}
+                >
+                  <Ionicons name="play" size={18} color="#fff" />
+                  <Text style={styles.modalButtonText}>Okumaya Başla</Text>
+                </Pressable>
+              </View>
+            );
+          }
+          return null;
+        })()}
 
         {/* Set Goal Button (if no goal) */}
         {!dailyGoal && (
@@ -882,5 +1010,36 @@ const styles = StyleSheet.create({
   goalPresetText: {
     fontSize: 14,
     fontWeight: "600",
+  },
+  autoStatsRow: {
+    flexDirection: "row",
+    justifyContent: "space-around",
+  },
+  autoStatItem: {
+    alignItems: "center",
+    gap: 4,
+  },
+  autoStatValue: {
+    fontSize: 16,
+    fontWeight: "700",
+  },
+  autoStatLabel: {
+    fontSize: 12,
+  },
+  recentSessionRow: {
+    flexDirection: "row",
+    alignItems: "center",
+    gap: 8,
+    paddingVertical: 8,
+    borderTopWidth: 1,
+    borderTopColor: "rgba(128,128,128,0.1)",
+  },
+  recentSessionText: {
+    flex: 1,
+    fontSize: 14,
+    fontWeight: "500",
+  },
+  recentSessionMeta: {
+    fontSize: 12,
   },
 });

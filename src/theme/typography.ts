@@ -1,9 +1,19 @@
 // Typography Configuration
 
+// Available Arabic font families
+export type ArabicFontFamily = 'KFGQPC-Hafs' | 'AmiriQuran' | 'NotoNaskhArabic' | 'System';
+
+export const ARABIC_FONTS: Array<{ id: ArabicFontFamily; name: string; description: string }> = [
+  { id: 'KFGQPC-Hafs', name: 'KFGQPC Uthmani', description: 'Mushaf-ı Şerif yazı tipi (Hafs)' },
+  { id: 'AmiriQuran', name: 'Amiri Quran', description: 'Klasik Naskh stili' },
+  { id: 'NotoNaskhArabic', name: 'Noto Naskh', description: 'Google Noto ailesi' },
+  { id: 'System', name: 'Sistem Fontu', description: 'Varsayılan sistem yazı tipi' },
+];
+
 export const fontFamilies = {
-  // Arabic fonts for Quran text
-  arabic: "Amiri",
-  arabicBold: "Amiri-Bold",
+  // Arabic fonts for Quran text - default, can be changed in settings
+  arabic: "KFGQPC-Hafs" as ArabicFontFamily,
+  arabicBold: "KFGQPC-Hafs" as ArabicFontFamily,
 
   // UI fonts
   regular: "System",

@@ -1,6 +1,8 @@
 {
   "name": "next-linear-quran",
   "version": "1.0.0",
+  "description": "Kuran-ı Kerim okuma ve öğrenme uygulaması",
+  "author": "Next Linear Quran",
   "main": "index.ts",
   "scripts": {
     "start": "expo start",
@@ -10,7 +12,10 @@
     "build:web": "npx expo export --platform web",
     "electron": "electron electron/main.js",
     "dist": "npm run build:web && electron-builder",
-    "dist:win": "npm run build:web && electron-builder --win"
+    "dist:win": "npm run build:web && electron-builder --win",
+    "test": "jest",
+    "test:watch": "jest --watch",
+    "test:coverage": "jest --coverage"
   },
   "build": {
     "appId": "com.kuran.app",
@@ -28,10 +33,10 @@
     },
     "win": {
       "target": [
-        "portable",
         "dir"
       ],
-      "icon": "assets/icon.png"
+      "icon": "assets/icon.png",
+      "signAndEditExecutable": false
     }
   },
   "dependencies": {
@@ -42,6 +47,8 @@
     "expo-audio": "~1.1.1",
     "expo-av": "~16.0.8",
     "expo-constants": "~18.0.12",
+    "expo-font": "~14.0.11",
+    "expo-linear-gradient": "~15.0.8",
     "expo-linking": "~8.0.11",
     "expo-router": "~6.0.21",
     "expo-speech": "~14.0.8",
@@ -61,13 +68,16 @@
   },
   "devDependencies": {
     "@resvg/resvg-js": "^2.6.2",
+    "@types/jest": "^30.0.0",
     "@types/react": "~19.1.0",
     "babel-plugin-transform-import-meta": "^2.3.3",
     "babel-preset-expo": "^54.0.9",
     "concurrently": "^9.2.1",
     "electron": "^39.2.7",
     "electron-builder": "^26.0.12",
+    "jest": "^30.2.0",
     "png-to-ico": "^3.0.1",
+    "ts-jest": "^29.4.6",
     "typescript": "~5.9.2",
     "wait-on": "^9.0.3"
   },

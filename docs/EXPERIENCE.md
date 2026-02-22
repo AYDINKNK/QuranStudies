@@ -392,13 +392,22 @@ const debouncedSearch = useMemo(
 
 ## 8. Gelecek İyileştirmeler
 
+### Tamamlanan (Şubat 2026)
+- [x] Tefsir entegrasyonu (6 kaynak: Elmalılı, Study Quran, Kur'an Yolu, Hayrat, Sâbûnî, Derveze)
+- [x] Sepya (göz dostu) tema modu
+- [x] useAppTheme bug fix (settingsStore.theme bağlantısı)
+- [x] Tefsir okunabilirlik: dinamik font/lineHeight/paragraphSpacing/maxWidth
+- [x] Otomatik okuma takibi (useVerseTracking hook + readingProgressStore)
+- [x] "Kaldığınız Yer" kartları (Kuran + Tefsir index ekranları)
+- [x] Program tab: Bugünün Özeti + Son Okumalar + Günlük Okuma Planı
+- [x] Ayarlar: 4'lü tema seçici + Okuma Ayarları slider'ları
+
 ### Kısa Vadeli
 - [ ] Offline audio cache
 - [ ] Push notification hatırlatmaları
 - [ ] Bookmark sync (cloud)
 
 ### Orta Vadeli
-- [ ] Tefsir entegrasyonu
 - [ ] Sosyal özellikler (ilerleme paylaşımı)
 - [ ] Gamification (rozet sistemi)
 
@@ -442,4 +451,37 @@ const debouncedSearch = useMemo(
 
 ---
 
-*Son güncelleme: 2025-01-15*
+---
+
+## 11. Tefsir Okunabilirlik + Okuma Takip Sistemi (Şubat 2026)
+
+### 11.1 Sepya Tema
+**Karar:** Uzun okuma için göz dostu krem/parşömen renk paleti
+- Arka plan: `#F8F1E4` (sıcak krem)
+- Metin: `#2D2A24` (yumuşak siyah — saf siyahtan çok daha rahat)
+- Kart: `#FFFBF2` (sıcak beyaz)
+- Primary renk (zümrüt yeşil) korundu
+
+### 11.2 useAppTheme Bug Fix
+**Sorun:** `useAppTheme()` hook'u `settingsStore.theme` ayarını yok sayıyordu, sadece `useColorScheme()` (sistem temasını) kullanıyordu.
+**Çözüm:** `useSettingsStore((s) => s.theme)` import edildi, `resolvedTheme` hesaplaması eklendi.
+
+### 11.3 Okuma Ayarları
+**Yeni store alanları:** `commentaryFontSize` (14-26), `commentaryLineHeight` (1.5-2.2), `paragraphSpacing` (8-32), `readingMaxWidth` (500-1200)
+**Öğrenilen:** Masaüstünde 720px maxWidth optimal. Daha geniş satırlar göz yorar.
+
+### 11.4 Otomatik Okuma Takibi
+**Pattern:** `useVerseTracking` hook + `readingProgressStore` (Zustand + persist)
+- Scroll pozisyonundan viewport center hesabı ile aktif ayet bulma
+- Mount'ta oturum başlat, unmount'ta bitir
+- 5 saniyeden kısa oturumları kaydetme
+- Son 200 oturum sakla
+
+### 11.5 "Kaldığınız Yer" Kartı
+**Pattern:** FlatList `ListHeaderComponent` olarak `<LastReadCard context="quran|tefsir" />`
+- Göreceli zaman: "az önce", "2 saat önce", "dün", "3 gün önce"
+- "Devam Et" butonu ile ilgili sure/ayete yönlendirme
+
+---
+
+*Son güncelleme: 2026-02-22*

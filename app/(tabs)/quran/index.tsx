@@ -2,138 +2,236 @@ import {
   View,
   Text,
   StyleSheet,
-  useColorScheme,
   FlatList,
   TextInput,
   Pressable,
+  Platform,
+  Animated,
 } from "react-native";
 import { SafeAreaView } from "react-native-safe-area-context";
-import { useState, useMemo, useCallback } from "react";
+import { useState, useMemo, useCallback, useRef, useEffect } from "react";
 import { router } from "expo-router";
-import { colors, typography, spacing } from "../../../src/theme";
-import { surahs, Surah } from "../../../src/data/surahs";
+import { LinearGradient } from "expo-linear-gradient";
 import { Ionicons } from "@expo/vector-icons";
+import { useAppTheme } from "../../../src/hooks";
+import { typography, spacing } from "../../../src/theme";
+import { surahs, Surah } from "../../../src/data/surahs";
+import { LastReadCard } from "../../../src/components/common/LastReadCard";
 
-interface ThemeColors {
-  background: string;
-  cardBackground: string;
-  text: string;
-  textSecondary: string;
-  primary: string;
-  border: string;
-  inputBackground: string;
-  mekki: string;
-  medeni: string;
-}
-
+// Modern SurahCard Component
 function SurahCard({
   surah,
-  theme,
+  index,
   onPress,
 }: {
   surah: Surah;
-  theme: ThemeColors;
+  index: number;
   onPress: () => void;
 }) {
+  const { colors, isDark } = useAppTheme();
   const isMekki = surah.revelationType === "Mekki";
+  const scaleAnim = useRef(new Animated.Value(1)).current;
+
+  const handlePressIn = () => {
+    Animated.spring(scaleAnim, {
+      toValue: 0.97,
+      useNativeDriver: true,
+      speed: 50,
+      bounciness: 4,
+    }).start();
+  };
+
+  const handlePressOut = () => {
+    Animated.spring(scaleAnim, {
+      toValue: 1,
+      useNativeDriver: true,
+      speed: 50,
+      bounciness: 4,
+    }).start();
+  };
 
   return (
-    <Pressable
-      style={({ pressed }) => [
-        styles.surahCard,
-        { backgroundColor: theme.cardBackground },
-        pressed && styles.surahCardPressed,
-      ]}
-      onPress={onPress}
-      accessibilityRole="button"
-      accessibilityLabel={`${surah.nameTurkish}, ${surah.ayahCount} ayet, ${surah.revelationType}`}
-    >
-      <View style={[styles.surahNumber, { backgroundColor: theme.primary }]}>
-        <Text style={styles.surahNumberText}>{surah.id}</Text>
-      </View>
-
-      <View style={styles.surahInfo}>
-        <Text style={[styles.surahNameTurkish, { color: theme.text }]} numberOfLines={1}>
-          {surah.nameTurkish}
-        </Text>
-        <View style={styles.metaRow}>
-          <Text style={[styles.surahMeta, { color: theme.textSecondary }]}>
-            {surah.ayahCount} ayet
-          </Text>
-          <View
-            style={[
-              styles.revelationBadge,
-              { backgroundColor: isMekki ? theme.mekki : theme.medeni }
-            ]}
+    <Animated.View style={{ transform: [{ scale: scaleAnim }] }}>
+      <Pressable
+        onPress={onPress}
+        onPressIn={handlePressIn}
+        onPressOut={handlePressOut}
+        accessibilityRole="button"
+        accessibilityLabel={`${surah.nameTurkish}, ${surah.ayahCount} ayet, ${surah.revelationType}`}
+      >
+        <View
+          style={[
+            styles.surahCard,
+            {
+              backgroundColor: colors.cardBackground,
+              borderColor: colors.cardBorder,
+            },
+          ]}
+        >
+          {/* Surah Number with Gradient */}
+          <LinearGradient
+            colors={
+              isDark
+                ? [colors.primaryGradientStart, colors.primaryGradientEnd]
+                : [colors.primaryGradientStart, colors.primaryGradientEnd]
+            }
+            start={{ x: 0, y: 0 }}
+            end={{ x: 1, y: 1 }}
+            style={styles.surahNumber}
           >
-            <Text style={[styles.revelationText, { color: isMekki ? "#7C3AED" : "#16A34A" }]}>
-              {surah.revelationType}
+            <Text style={styles.surahNumberText}>{surah.id}</Text>
+          </LinearGradient>
+
+          {/* Surah Info */}
+          <View style={styles.surahInfo}>
+            <Text
+              style={[styles.surahNameTurkish, { color: colors.text }]}
+              numberOfLines={1}
+            >
+              {surah.nameTurkish}
+            </Text>
+            <View style={styles.metaRow}>
+              <View style={styles.metaItem}>
+                <Ionicons
+                  name="document-text-outline"
+                  size={12}
+                  color={colors.textTertiary}
+                />
+                <Text
+                  style={[styles.surahMeta, { color: colors.textSecondary }]}
+                >
+                  {surah.ayahCount} ayet
+                </Text>
+              </View>
+              <View
+                style={[
+                  styles.revelationBadge,
+                  {
+                    backgroundColor: isMekki
+                      ? colors.mekkiBg
+                      : colors.medeniBg,
+                  },
+                ]}
+              >
+                <Text
+                  style={[
+                    styles.revelationText,
+                    { color: isMekki ? colors.mekkiText : colors.medeniText },
+                  ]}
+                >
+                  {surah.revelationType}
+                </Text>
+              </View>
+            </View>
+          </View>
+
+          {/* Arabic Name & Page */}
+          <View style={styles.surahArabic}>
+            <Text style={[styles.surahNameArabic, { color: colors.text }]}>
+              {surah.nameArabic}
+            </Text>
+            <Text style={[styles.surahPage, { color: colors.textTertiary }]}>
+              s. {surah.page}
             </Text>
           </View>
+
+          {/* Chevron */}
+          <View style={[styles.chevronContainer, { backgroundColor: colors.backgroundSecondary }]}>
+            <Ionicons
+              name="chevron-forward"
+              size={16}
+              color={colors.textTertiary}
+            />
+          </View>
         </View>
-      </View>
-
-      <View style={styles.surahArabic}>
-        <Text style={[styles.surahNameArabic, { color: theme.text }]}>
-          {surah.nameArabic}
-        </Text>
-        <Text style={[styles.surahPage, { color: theme.textSecondary }]}>
-          Sayfa {surah.page}
-        </Text>
-      </View>
-
-      <Ionicons
-        name="chevron-forward"
-        size={20}
-        color={theme.textSecondary}
-        style={styles.chevron}
-      />
-    </Pressable>
+      </Pressable>
+    </Animated.View>
   );
 }
 
-function EmptyState({ theme, query }: { theme: ThemeColors; query: string }) {
+// Modern Empty State
+function EmptyState({ query }: { query: string }) {
+  const { colors } = useAppTheme();
+
   return (
     <View style={styles.emptyState}>
-      <Ionicons name="search-outline" size={48} color={theme.textSecondary} />
-      <Text style={[styles.emptyTitle, { color: theme.text }]}>
+      <View
+        style={[
+          styles.emptyIconContainer,
+          { backgroundColor: colors.primaryLight },
+        ]}
+      >
+        <Ionicons name="search" size={32} color={colors.primary} />
+      </View>
+      <Text style={[styles.emptyTitle, { color: colors.text }]}>
         Sonuç bulunamadı
       </Text>
-      <Text style={[styles.emptySubtitle, { color: theme.textSecondary }]}>
+      <Text style={[styles.emptySubtitle, { color: colors.textSecondary }]}>
         "{query}" için sure bulunamadı
       </Text>
     </View>
   );
 }
 
-export default function QuranScreen() {
-  const colorScheme = useColorScheme();
-  const isDark = colorScheme === "dark";
-  const [searchQuery, setSearchQuery] = useState("");
+// Modern Search Bar
+function SearchBar({
+  value,
+  onChangeText,
+  onClear,
+}: {
+  value: string;
+  onChangeText: (text: string) => void;
+  onClear: () => void;
+}) {
+  const { colors, isDark } = useAppTheme();
+  const [isFocused, setIsFocused] = useState(false);
 
-  const theme: ThemeColors = isDark
-    ? {
-        background: colors.neutral[900],
-        cardBackground: colors.neutral[800],
-        text: colors.neutral[50],
-        textSecondary: colors.neutral[400],
-        primary: colors.primary[500],
-        border: colors.neutral[700],
-        inputBackground: colors.neutral[800],
-        mekki: "rgba(139, 92, 246, 0.2)",
-        medeni: "rgba(34, 197, 94, 0.2)",
-      }
-    : {
-        background: colors.neutral[50],
-        cardBackground: colors.neutral[0],
-        text: colors.neutral[900],
-        textSecondary: colors.neutral[600],
-        primary: colors.primary[500],
-        border: colors.neutral[200],
-        inputBackground: colors.neutral[100],
-        mekki: "rgba(139, 92, 246, 0.15)",
-        medeni: "rgba(34, 197, 94, 0.15)",
-      };
+  return (
+    <View
+      style={[
+        styles.searchContainer,
+        {
+          backgroundColor: colors.inputBackground,
+          borderColor: isFocused ? colors.primary : colors.border,
+          borderWidth: isFocused ? 2 : 1,
+        },
+      ]}
+    >
+      <Ionicons
+        name="search"
+        size={20}
+        color={isFocused ? colors.primary : colors.textTertiary}
+        style={styles.searchIcon}
+      />
+      <TextInput
+        style={[styles.searchInput, { color: colors.text }]}
+        placeholder="Sure adı veya numara ile ara..."
+        placeholderTextColor={colors.placeholder}
+        value={value}
+        onChangeText={onChangeText}
+        onFocus={() => setIsFocused(true)}
+        onBlur={() => setIsFocused(false)}
+        returnKeyType="search"
+        autoCorrect={false}
+        accessibilityLabel="Sure ara"
+      />
+      {value.length > 0 && (
+        <Pressable
+          onPress={onClear}
+          style={[styles.clearButton, { backgroundColor: colors.backgroundSecondary }]}
+          accessibilityLabel="Aramayı temizle"
+          hitSlop={8}
+        >
+          <Ionicons name="close" size={14} color={colors.textSecondary} />
+        </Pressable>
+      )}
+    </View>
+  );
+}
+
+export default function QuranScreen() {
+  const { colors, isDark } = useAppTheme();
+  const [searchQuery, setSearchQuery] = useState("");
 
   const filteredSurahs = useMemo(() => {
     if (!searchQuery.trim()) return surahs;
@@ -160,73 +258,70 @@ export default function QuranScreen() {
   }, []);
 
   const renderItem = useCallback(
-    ({ item }: { item: Surah }) => (
+    ({ item, index }: { item: Surah; index: number }) => (
       <SurahCard
         surah={item}
-        theme={theme}
+        index={index}
         onPress={() => handleSurahPress(item)}
       />
     ),
-    [theme, handleSurahPress]
+    [handleSurahPress]
   );
 
   const keyExtractor = useCallback((item: Surah) => item.id.toString(), []);
 
   return (
     <SafeAreaView
-      style={[styles.container, { backgroundColor: theme.background }]}
+      style={[styles.container, { backgroundColor: colors.background }]}
     >
+      {/* Modern Header */}
       <View style={styles.header}>
-        <Text style={[styles.title, { color: theme.text }]}>Kur'an-ı Kerim</Text>
-        <Text style={[styles.subtitle, { color: theme.textSecondary }]}>
-          114 Sure • 6236 Ayet
-        </Text>
-      </View>
-
-      <View style={styles.searchContainer}>
-        <View
-          style={[
-            styles.searchInputWrapper,
-            {
-              backgroundColor: theme.inputBackground,
-              borderColor: theme.border,
-            },
-          ]}
-        >
-          <Ionicons
-            name="search"
-            size={20}
-            color={theme.textSecondary}
-            style={styles.searchIcon}
-          />
-          <TextInput
-            style={[styles.searchInput, { color: theme.text }]}
-            placeholder="Sure adı veya numara ile ara..."
-            placeholderTextColor={theme.textSecondary}
-            value={searchQuery}
-            onChangeText={setSearchQuery}
-            returnKeyType="search"
-            autoCorrect={false}
-            accessibilityLabel="Sure ara"
-          />
-          {searchQuery.length > 0 && (
-            <Pressable
-              onPress={clearSearch}
-              style={styles.clearButton}
-              accessibilityLabel="Aramayı temizle"
-              hitSlop={8}
-            >
-              <Ionicons name="close-circle" size={20} color={theme.textSecondary} />
-            </Pressable>
-          )}
+        <View style={styles.headerContent}>
+          <View>
+            <Text style={[styles.greeting, { color: colors.textSecondary }]}>
+              Hoş geldiniz
+            </Text>
+            <Text style={[styles.title, { color: colors.text }]}>
+              Kur'an-ı Kerim
+            </Text>
+          </View>
+          <View
+            style={[
+              styles.statsContainer,
+              { backgroundColor: colors.primaryLight },
+            ]}
+          >
+            <Text style={[styles.statsNumber, { color: colors.primary }]}>
+              114
+            </Text>
+            <Text style={[styles.statsLabel, { color: colors.primary }]}>
+              Sure
+            </Text>
+          </View>
         </View>
+
+        {/* Search Bar */}
+        <SearchBar
+          value={searchQuery}
+          onChangeText={setSearchQuery}
+          onClear={clearSearch}
+        />
+
+        {/* Result Count */}
         {searchQuery.length > 0 && (
-          <Text style={[styles.resultCount, { color: theme.textSecondary }]}>
-            {filteredSurahs.length} sure bulundu
-          </Text>
+          <View style={styles.resultContainer}>
+            <View
+              style={[styles.resultBadge, { backgroundColor: colors.primaryLight }]}
+            >
+              <Text style={[styles.resultCount, { color: colors.primary }]}>
+                {filteredSurahs.length} sure bulundu
+              </Text>
+            </View>
+          </View>
         )}
       </View>
 
+      {/* Surah List */}
       <FlatList
         data={filteredSurahs}
         keyExtractor={keyExtractor}
@@ -235,17 +330,18 @@ export default function QuranScreen() {
           styles.listContent,
           filteredSurahs.length === 0 && styles.listContentEmpty,
         ]}
-        showsVerticalScrollIndicator={true}
+        showsVerticalScrollIndicator={false}
         ItemSeparatorComponent={() => <View style={styles.separator} />}
-        ListEmptyComponent={
-          searchQuery.length > 0 ? (
-            <EmptyState theme={theme} query={searchQuery} />
-          ) : null
+        ListHeaderComponent={
+          searchQuery.length === 0 ? <LastReadCard context="quran" /> : null
         }
-        initialNumToRender={15}
-        maxToRenderPerBatch={10}
-        windowSize={10}
-        removeClippedSubviews={true}
+        ListEmptyComponent={
+          searchQuery.length > 0 ? <EmptyState query={searchQuery} /> : null
+        }
+        initialNumToRender={12}
+        maxToRenderPerBatch={8}
+        windowSize={8}
+        removeClippedSubviews={Platform.OS !== "web"}
       />
     </SafeAreaView>
   );
@@ -257,30 +353,48 @@ const styles = StyleSheet.create({
   },
   header: {
     paddingHorizontal: spacing.lg,
-    paddingTop: spacing.xl,
+    paddingTop: spacing.lg,
     paddingBottom: spacing.md,
-    alignItems: "center",
+  },
+  headerContent: {
+    flexDirection: "row",
+    justifyContent: "space-between",
+    alignItems: "flex-start",
+    marginBottom: spacing.lg,
+  },
+  greeting: {
+    fontSize: 14,
+    fontWeight: "500",
+    marginBottom: 4,
+    letterSpacing: 0.3,
   },
   title: {
-    fontSize: typography.h2.fontSize,
-    fontWeight: typography.h2.fontWeight,
-    marginBottom: spacing.sm,
-    letterSpacing: -0.3,
+    fontSize: 28,
+    fontWeight: "700",
+    letterSpacing: -0.5,
   },
-  subtitle: {
-    fontSize: typography.bodyLarge.fontSize,
-    fontWeight: "500",
+  statsContainer: {
+    paddingHorizontal: 14,
+    paddingVertical: 10,
+    borderRadius: 14,
+    alignItems: "center",
+  },
+  statsNumber: {
+    fontSize: 20,
+    fontWeight: "700",
+  },
+  statsLabel: {
+    fontSize: 11,
+    fontWeight: "600",
+    marginTop: 2,
+    letterSpacing: 0.5,
+    textTransform: "uppercase",
   },
   searchContainer: {
-    paddingHorizontal: spacing.lg,
-    paddingBottom: spacing.md,
-  },
-  searchInputWrapper: {
     flexDirection: "row",
     alignItems: "center",
-    height: 48,
-    borderRadius: 12,
-    borderWidth: 1,
+    height: 52,
+    borderRadius: 16,
     paddingHorizontal: spacing.md,
   },
   searchIcon: {
@@ -288,78 +402,88 @@ const styles = StyleSheet.create({
   },
   searchInput: {
     flex: 1,
-    fontSize: 17,
+    fontSize: 16,
     height: "100%",
     fontWeight: "400",
   },
   clearButton: {
-    padding: spacing.sm,
-    marginLeft: spacing.xs,
+    width: 24,
+    height: 24,
+    borderRadius: 12,
+    alignItems: "center",
+    justifyContent: "center",
+    marginLeft: spacing.sm,
+  },
+  resultContainer: {
+    marginTop: spacing.md,
+  },
+  resultBadge: {
+    alignSelf: "flex-start",
+    paddingHorizontal: 12,
+    paddingVertical: 6,
+    borderRadius: 20,
   },
   resultCount: {
-    fontSize: 14,
-    marginTop: spacing.sm,
-    marginLeft: spacing.sm,
-    fontWeight: "500",
+    fontSize: 13,
+    fontWeight: "600",
   },
   listContent: {
     paddingHorizontal: spacing.lg,
-    paddingBottom: spacing.xl,
+    paddingBottom: 100, // Account for floating tab bar
   },
   listContentEmpty: {
     flex: 1,
     justifyContent: "center",
   },
   separator: {
-    height: spacing.md,
+    height: spacing.sm,
   },
+  // SurahCard styles
   surahCard: {
     flexDirection: "row",
     alignItems: "center",
-    paddingVertical: spacing.lg,
-    paddingHorizontal: spacing.lg,
-    borderRadius: 16,
-    shadowColor: "#000",
-    shadowOffset: { width: 0, height: 2 },
-    shadowOpacity: 0.08,
-    shadowRadius: 8,
-    elevation: 3,
-    minHeight: 80,
-  },
-  surahCardPressed: {
-    opacity: 0.8,
-    transform: [{ scale: 0.98 }],
+    paddingVertical: 14,
+    paddingLeft: 14,
+    paddingRight: 10,
+    borderRadius: 20,
+    borderWidth: 1,
+    minHeight: 76,
   },
   surahNumber: {
-    width: 48,
-    height: 48,
-    borderRadius: 24,
+    width: 46,
+    height: 46,
+    borderRadius: 14,
     justifyContent: "center",
     alignItems: "center",
   },
   surahNumberText: {
     color: "#fff",
-    fontSize: 16,
+    fontSize: 15,
     fontWeight: "700",
   },
   surahInfo: {
     flex: 1,
-    marginLeft: spacing.lg,
+    marginLeft: 14,
     justifyContent: "center",
   },
   surahNameTurkish: {
-    fontSize: 18,
+    fontSize: 17,
     fontWeight: "600",
     marginBottom: 6,
-    letterSpacing: -0.1,
+    letterSpacing: -0.2,
   },
   metaRow: {
     flexDirection: "row",
     alignItems: "center",
     gap: 10,
   },
+  metaItem: {
+    flexDirection: "row",
+    alignItems: "center",
+    gap: 4,
+  },
   surahMeta: {
-    fontSize: 14,
+    fontSize: 13,
     fontWeight: "500",
   },
   revelationBadge: {
@@ -368,40 +492,52 @@ const styles = StyleSheet.create({
     borderRadius: 8,
   },
   revelationText: {
-    fontSize: 13,
+    fontSize: 11,
     fontWeight: "700",
     letterSpacing: 0.3,
   },
   surahArabic: {
     alignItems: "flex-end",
-    marginRight: spacing.sm,
+    marginRight: 8,
   },
   surahNameArabic: {
-    fontSize: 22,
+    fontSize: 20,
     fontWeight: "600",
     marginBottom: 4,
   },
   surahPage: {
-    fontSize: 13,
+    fontSize: 12,
     fontWeight: "500",
   },
-  chevron: {
-    marginLeft: spacing.xs,
+  chevronContainer: {
+    width: 28,
+    height: 28,
+    borderRadius: 8,
+    alignItems: "center",
+    justifyContent: "center",
   },
+  // Empty State styles
   emptyState: {
     alignItems: "center",
     justifyContent: "center",
     paddingVertical: spacing["3xl"],
   },
+  emptyIconContainer: {
+    width: 72,
+    height: 72,
+    borderRadius: 24,
+    alignItems: "center",
+    justifyContent: "center",
+    marginBottom: spacing.lg,
+  },
   emptyTitle: {
     fontSize: 20,
     fontWeight: "600",
-    marginTop: spacing.lg,
     marginBottom: spacing.sm,
   },
   emptySubtitle: {
-    fontSize: 16,
+    fontSize: 15,
     textAlign: "center",
-    lineHeight: 24,
+    lineHeight: 22,
   },
 });

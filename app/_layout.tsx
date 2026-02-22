@@ -1,8 +1,10 @@
 import { Stack } from "expo-router";
 import { StatusBar } from "expo-status-bar";
-import { useColorScheme, Platform, View } from "react-native";
+import { useColorScheme, Platform, View, ActivityIndicator } from "react-native";
 import { SafeAreaProvider } from "react-native-safe-area-context";
-import { useEffect } from "react";
+import { useState, useEffect, useCallback } from "react";
+import { useFonts } from "expo-font";
+import { useElectronIPC } from "../src/hooks";
 
 // Conditionally import GestureHandler for native platforms
 let GestureHandlerRootView: React.ComponentType<{ style?: object; children: React.ReactNode }>;
@@ -53,6 +55,31 @@ const scrollbarCSS = `
 export default function RootLayout() {
   const colorScheme = useColorScheme();
 
+  // Load custom Arabic fonts
+  const [fontsLoaded, fontError] = useFonts({
+    'KFGQPC-Hafs': require('../assets/fonts/KFGQPCUthmanicScriptHAFS.ttf'),
+    'AmiriQuran': require('../assets/fonts/AmiriQuran-Regular.ttf'),
+    'NotoNaskhArabic': require('../assets/fonts/NotoNaskhArabic-Regular.ttf'),
+  });
+
+  // Timeout fallback - proceed after 3s even if fonts fail
+  const [fontTimeout, setFontTimeout] = useState(false);
+  useEffect(() => {
+    const timer = setTimeout(() => setFontTimeout(true), 3000);
+    return () => clearTimeout(timer);
+  }, []);
+
+  // Handle Electron keyboard shortcuts
+  const handleShortcut = useCallback((action: string) => {
+    // Shortcuts are dispatched as custom events for individual screens to handle
+    if (Platform.OS === 'web' && typeof window !== 'undefined') {
+      window.dispatchEvent(new CustomEvent('electron-shortcut', { detail: action }));
+    }
+  }, []);
+
+  // Initialize Electron IPC listeners
+  useElectronIPC({ onShortcut: handleShortcut });
+
   // Inject scrollbar CSS on web/Electron
   useEffect(() => {
     if (Platform.OS === 'web' && typeof document !== 'undefined') {
@@ -65,6 +92,15 @@ export default function RootLayout() {
       }
     }
   }, []);
+
+  // Show loading indicator while fonts load (max 3s, skip on error)
+  if (!fontsLoaded && !fontError && !fontTimeout) {
+    return (
+      <View style={{ flex: 1, justifyContent: 'center', alignItems: 'center', backgroundColor: colorScheme === 'dark' ? '#121212' : '#FFFFFF' }}>
+        <ActivityIndicator size="large" color="#4CAF50" />
+      </View>
+    );
+  }
 
   return (
     <GestureHandlerRootView style={{ flex: 1 }}>

@@ -1,5 +1,5 @@
 // Local Quran data service - uses downloaded JSON files
-// Data source: Tanzil.net via quran-json (https://github.com/risan/quran-json)
+// Data source: Tanzil.net verified Uthmani text + multiple translations
 
 import quranArabic from "../data/quran/quran_arabic.json";
 import quranTurkish from "../data/quran/quran_turkish.json";
@@ -11,6 +11,8 @@ import studyQuranCommentary from "../data/quran/studyquran_commentary.json";
 import kuranYoluCommentary from "../data/quran/kuranyolu_commentary.json";
 import diyanetRanges from "../data/quran/diyanet_ranges.json";
 import hayratMeal from "../data/quran/hayrat_meal.json";
+import sabuniTefsir from "../data/quran/sabuni_tefsir.json";
+import derzeveTefsir from "../data/quran/derveze_tefsir.json";
 
 // Elmalılı tefsir - lazy loaded due to large file size (12.8 MB)
 let elmaliliTefsirData: Record<string, ElmaliliSurahData> | null = null;
@@ -57,14 +59,46 @@ function getElmaliliTefsirSync(): Record<string, ElmaliliSurahData> {
   return elmaliliTefsirData || {};
 }
 
-// Clean Clear Quran text - remove garbled footnote markers
+// Clean Clear Quran text - remove garbled footnote markers from OCR
 function cleanClearQuranText(text: string): string {
   if (!text) return "";
   return text
-    // Remove patterns like '2!, '4!, |®!, !Z®!, etc.
-    .replace(/'[0-9]+!/g, '')
-    .replace(/\|[^|]+!/g, '')
-    .replace(/![A-Z0-9®£¥€]+!/g, '')
+    // Apostrophe/comma + optional special chars + digits + delimiter (! / ])
+    // e.g. '2!, '422!, '®2!, '~44!, '*2!, '4/—a, '235], ,46!
+    .replace(/[',\u2018\u2019\u201C,][?*#@%=&~^_/\\\u00A3\u00A9\u00AE\u00B0\u2122]?[0-9A-Z\u00AE\u00A3\u00A5\u20AC\u2122\u00B0\u00A9]*[0-9]+[\u00AE\u00B0\u00A9\u2122]*[!/\]]/g, '')
+    // Same but ending with /— (em-dash): '4/—a
+    .replace(/[',\u2018\u2019][0-9]+\/(?=\u2014)/g, '')
+    // Standalone £! °£! or similar
+    .replace(/[\u00B0\u00AE\u00A9\u2122]*\u00A3[\u00B0\u00AE\u00A9\u2122]*[0-9]*!/g, '')
+    // Pipe + mixed chars + delimiter (! or ])
+    .replace(/\|[0-9A-Z\u00AE\u00A3\u00A5\u20AC\u2122\u00B0\u00A9#%=@&*~/]+[!\]]/g, '')
+    // Excl-delimited markers: !stuff! and !stuff] (expanded char class)
+    .replace(/![0-9A-Z\u00AE\u00A3\u00A5\u20AC\u2122\u00B0\u00A9#%=@&*~/]+[!\]]/g, '')
+    // Garbled words: digits+] fused into words (OCR artifact)
+    // e.g. youll228], Hel4230], wel263]
+    .replace(/(?<=[a-z])\d+\]/g, '')
+    // Standalone footnote refs: digits + ] after whitespace/punctuation/quotes
+    .replace(/(?<=[\s.,;:!?\u201D"/])\d+\]/g, '')
+    // Double/triple exclamation marks
+    .replace(/!{2,}/g, '')
+    // Pipe misread as capital I (OCR artifact): "| have" -> "I have"
+    .replace(/\| (?=[a-z])/g, 'I ')
+    // Specific garbled pattern: 1°99 (appears 12 times)
+    .replace(/1°99/g, '')
+    // Underscore artifacts: _scolding, __and
+    .replace(/_+(?=[a-z\s])/g, '')
+    // Curly braces and their contents: {222, Lawy{ul
+    .replace(/\{[^}]*\}|\{|\}/g, '')
+    // Guillemets, section sign, dollar+digit
+    .replace(/[«»§]/g, '')
+    .replace(/\$(?=\d)/g, '')
+    // Slash-tilde patterns: /~-)
+    .replace(/\/~[-0-9)]*\s?/g, '')
+    // Orphaned asterisks after words: easily* -> easily
+    .replace(/(?<=[a-zA-Z])\*(?=[\s,.])/g, '')
+    // Remove remaining isolated OCR artifact characters
+    .replace(/[\u00AE\u2122\u00B0\u00A9\u00A3]/g, '')
+    // Collapse multiple spaces and trim
     .replace(/\s+/g, ' ')
     .trim();
 }
@@ -87,6 +121,12 @@ const hayratData = hayratMeal as {
   tafsir: Record<string, string>;
 };
 
+
+// Sâbûnî tefsir format: { "commentary": { "surah:verse": "text" } }
+const sabuniData = (sabuniTefsir as { commentary: Record<string, string> }).commentary;
+
+// Derveze tefsir format: { "commentary": { "surah:verse": "text" } }
+const derzeveData = (derzeveTefsir as { commentary: Record<string, string> }).commentary;
 
 // Diyanet ranges format: { "ranges": { "surahId:start-end": { surahId, startVerse, endVerse, verseCount } } }
 // These are verses where the translator combined multiple Arabic verses into one Turkish translation
@@ -162,6 +202,7 @@ export interface LocalVerse {
   verseNumber: number;
   verseKey: string;
   textArabic: string;
+  textSimple: string;
   translationTurkish: string;
   translationEnglish: string;
   translationHaleem: string;
@@ -171,6 +212,14 @@ export interface LocalVerse {
   commentaryStudyQuran: string;
   commentaryKuranYolu: string;
   commentaryHayrat: string;
+  commentarySabuni: string;
+  commentaryDerveze: string;
+  // Verse metadata (from Tanzil/Quran.com)
+  pageNumber: number;
+  juzNumber: number;
+  hizbQuarter: number;
+  ruku: number;
+  sajdaType: string | null;
   // Kur'an Yolu tefsir range info (for grouped verses)
   kuranYoluRangeKey?: string;
   kuranYoluStartVerse?: number;
@@ -196,13 +245,21 @@ interface QuranJsonSurah {
   id: number;
   name: string;
   transliteration: string;
-  translation: string;
+  translation?: string;
+  nameTurkish?: string;
   type: string;
   total_verses: number;
+  revelation_order?: number;
   verses: Array<{
     id: number;
     text: string;
+    text_simple?: string;
     translation?: string;
+    page?: number;
+    juz?: number;
+    hizb?: number;
+    ruku?: number;
+    sajda_type?: string | null;
   }>;
 }
 
@@ -230,6 +287,7 @@ export function getLocalSurah(surahId: number): LocalSurah | null {
       verseNumber: verse.id,
       verseKey,
       textArabic: verse.text,
+      textSimple: verse.text_simple || "",
       translationTurkish: turkishSurah?.verses[index]?.translation || "",
       translationEnglish: englishSurah?.verses[index]?.translation || "",
       translationHaleem: haleemSurah[String(verse.id)] || "",
@@ -239,6 +297,13 @@ export function getLocalSurah(surahId: number): LocalSurah | null {
       commentaryStudyQuran: commentaryData[verseKey] || "",
       commentaryKuranYolu: kuranYolu?.text || "",
       commentaryHayrat: hayratData.tafsir[verseKey] || "",
+      commentarySabuni: sabuniData[verseKey] || "",
+      commentaryDerveze: derzeveData[verseKey] || "",
+      pageNumber: verse.page || 0,
+      juzNumber: verse.juz || 0,
+      hizbQuarter: verse.hizb || 0,
+      ruku: verse.ruku || 0,
+      sajdaType: verse.sajda_type || null,
       kuranYoluRangeKey: kuranYolu?.rangeKey,
       kuranYoluStartVerse: kuranYolu?.startVerse,
       kuranYoluEndVerse: kuranYolu?.endVerse,

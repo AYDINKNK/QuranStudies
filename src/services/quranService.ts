@@ -27,6 +27,8 @@ export interface Verse {
   commentaryStudyQuran: string;
   commentaryKuranYolu: string;
   commentaryHayrat: string;
+  commentarySabuni: string;
+  commentaryDerveze: string;
   // Kur'an Yolu tefsir range info (for grouped verses)
   kuranYoluRangeKey?: string;
   kuranYoluStartVerse?: number;
@@ -159,20 +161,15 @@ export async function fetchVersesByChapter(chapterId: number): Promise<Verse[]> 
     throw new Error("Surah not found in local data");
   }
 
-  // Fetch Elmalılı translations, transliteration, and metadata from API
-  const [elmaliliMap, transliterationMap, metadataMap] = await Promise.all([
+  // Fetch Elmalılı translations and transliteration from API
+  // (page/juz metadata now comes from local Tanzil verified data)
+  const [elmaliliMap, transliterationMap] = await Promise.all([
     fetchElmaliliTranslations(chapterId),
     fetchTransliteration(chapterId),
-    fetchVerseMetadata(chapterId),
   ]);
 
-  // Combine all data
+  // Combine all data - page/juz now comes from local verified data
   const verses: Verse[] = localVerses.map((localVerse) => {
-    const metadata = metadataMap.get(localVerse.verseNumber) || {
-      page: 0,
-      juz: 0,
-    };
-
     return {
       id: localVerse.id,
       verseNumber: localVerse.verseNumber,
@@ -190,14 +187,16 @@ export async function fetchVersesByChapter(chapterId: number): Promise<Verse[]> 
       commentaryStudyQuran: localVerse.commentaryStudyQuran,
       commentaryKuranYolu: localVerse.commentaryKuranYolu,
       commentaryHayrat: localVerse.commentaryHayrat,
+      commentarySabuni: localVerse.commentarySabuni,
+      commentaryDerveze: localVerse.commentaryDerveze,
       kuranYoluRangeKey: localVerse.kuranYoluRangeKey,
       kuranYoluStartVerse: localVerse.kuranYoluStartVerse,
       kuranYoluEndVerse: localVerse.kuranYoluEndVerse,
       diyanetRangeKey: localVerse.diyanetRangeKey,
       diyanetStartVerse: localVerse.diyanetStartVerse,
       diyanetEndVerse: localVerse.diyanetEndVerse,
-      pageNumber: metadata.page,
-      juzNumber: metadata.juz,
+      pageNumber: localVerse.pageNumber,
+      juzNumber: localVerse.juzNumber,
     };
   });
 
@@ -224,14 +223,16 @@ export function getVersesOffline(chapterId: number): Verse[] {
     commentaryStudyQuran: localVerse.commentaryStudyQuran,
     commentaryKuranYolu: localVerse.commentaryKuranYolu,
     commentaryHayrat: localVerse.commentaryHayrat,
+    commentarySabuni: localVerse.commentarySabuni,
+    commentaryDerveze: localVerse.commentaryDerveze,
     kuranYoluRangeKey: localVerse.kuranYoluRangeKey,
     kuranYoluStartVerse: localVerse.kuranYoluStartVerse,
     kuranYoluEndVerse: localVerse.kuranYoluEndVerse,
     diyanetRangeKey: localVerse.diyanetRangeKey,
     diyanetStartVerse: localVerse.diyanetStartVerse,
     diyanetEndVerse: localVerse.diyanetEndVerse,
-    pageNumber: 0,
-    juzNumber: 0,
+    pageNumber: localVerse.pageNumber,
+    juzNumber: localVerse.juzNumber,
   }));
 }
 

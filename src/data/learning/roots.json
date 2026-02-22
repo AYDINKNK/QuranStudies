@@ -1,0 +1,1311 @@
+[
+  {
+    "id": "root_1",
+    "root": "ا ل ه",
+    "meaning": "Tanrı, ilah",
+    "frequency": 2851,
+    "derivedForms": [
+      { "arabic": "اللَّه", "translation": "Allah", "pattern": "اسم علم", "occurrences": 2699 },
+      { "arabic": "إِلَٰه", "translation": "ilah, tanrı", "pattern": "فِعَال", "occurrences": 147 },
+      { "arabic": "آلِهَة", "translation": "ilahlar", "pattern": "أَفْعِلَة", "occurrences": 5 }
+    ],
+    "translations": { "en": "deity, god", "tr": "ilah, tanrı", "ur": "الٰہ", "hi": "ईश्वर", "id": "tuhan", "bn": "উপাস্য", "ru": "бог" },
+    "exampleVerses": ["2:255", "112:1", "3:18"]
+  },
+  {
+    "id": "root_2",
+    "root": "ر ب ب",
+    "meaning": "Rab, efendi",
+    "frequency": 980,
+    "derivedForms": [
+      { "arabic": "رَبّ", "translation": "Rab", "pattern": "فَعْل", "occurrences": 970 },
+      { "arabic": "رَبَّانِيّ", "translation": "Rabbani", "pattern": "فَعَّالِيّ", "occurrences": 3 }
+    ],
+    "translations": { "en": "lord, master", "tr": "Rab, efendi", "ur": "رب", "hi": "रब्ब", "id": "tuhan", "bn": "রব", "ru": "господь" },
+    "exampleVerses": ["1:2", "2:131", "7:54"]
+  },
+  {
+    "id": "root_3",
+    "root": "ع ل م",
+    "meaning": "bilmek",
+    "frequency": 854,
+    "derivedForms": [
+      { "arabic": "عَلِمَ", "translation": "bildi", "pattern": "فَعِلَ", "occurrences": 382 },
+      { "arabic": "عِلْم", "translation": "ilim", "pattern": "فِعْل", "occurrences": 105 },
+      { "arabic": "عَلِيم", "translation": "her şeyi bilen", "pattern": "فَعِيل", "occurrences": 157 },
+      { "arabic": "عَالَم", "translation": "alem, dünya", "pattern": "فَاعَل", "occurrences": 73 },
+      { "arabic": "عَلَّمَ", "translation": "öğretti", "pattern": "فَعَّلَ", "occurrences": 40 }
+    ],
+    "translations": { "en": "to know", "tr": "bilmek", "ur": "جاننا", "hi": "जानना", "id": "mengetahui", "bn": "জানা", "ru": "знать" },
+    "exampleVerses": ["2:31", "96:5", "2:255"]
+  },
+  {
+    "id": "root_4",
+    "root": "ق و ل",
+    "meaning": "söylemek",
+    "frequency": 1722,
+    "derivedForms": [
+      { "arabic": "قَالَ", "translation": "dedi", "pattern": "فَعَلَ", "occurrences": 1618 },
+      { "arabic": "قَوْل", "translation": "söz", "pattern": "فَعْل", "occurrences": 104 }
+    ],
+    "translations": { "en": "to say", "tr": "söylemek, demek", "ur": "کہنا", "hi": "कहना", "id": "berkata", "bn": "বলা", "ru": "говорить" },
+    "exampleVerses": ["2:30", "2:34", "3:47"]
+  },
+  {
+    "id": "root_5",
+    "root": "ا م ن",
+    "meaning": "inanmak, güvenmek",
+    "frequency": 879,
+    "derivedForms": [
+      { "arabic": "آمَنَ", "translation": "iman etti", "pattern": "أَفْعَلَ", "occurrences": 537 },
+      { "arabic": "إِيمَان", "translation": "iman", "pattern": "إِفْعَال", "occurrences": 45 },
+      { "arabic": "مُؤْمِن", "translation": "mümin", "pattern": "مُفْعِل", "occurrences": 202 },
+      { "arabic": "أَمَان", "translation": "güvenlik", "pattern": "فَعَال", "occurrences": 6 },
+      { "arabic": "أَمِين", "translation": "güvenilir", "pattern": "فَعِيل", "occurrences": 13 }
+    ],
+    "translations": { "en": "to believe, to trust", "tr": "inanmak, güvenmek", "ur": "ایمان لانا", "hi": "ईमान लाना", "id": "beriman", "bn": "বিশ্বাস করা", "ru": "верить" },
+    "exampleVerses": ["2:3", "2:62", "3:110"]
+  },
+  {
+    "id": "root_6",
+    "root": "ك ف ر",
+    "meaning": "örtmek, inkar etmek",
+    "frequency": 525,
+    "derivedForms": [
+      { "arabic": "كَفَرَ", "translation": "inkar etti", "pattern": "فَعَلَ", "occurrences": 289 },
+      { "arabic": "كَافِر", "translation": "kafir", "pattern": "فَاعِل", "occurrences": 154 },
+      { "arabic": "كُفْر", "translation": "küfür", "pattern": "فُعْل", "occurrences": 37 },
+      { "arabic": "كَفَّارَة", "translation": "kefaret", "pattern": "فَعَّالَة", "occurrences": 4 }
+    ],
+    "translations": { "en": "to disbelieve, to cover", "tr": "inkar etmek, örtmek", "ur": "کفر کرنا", "hi": "कुफ़्र करना", "id": "kafir", "bn": "কুফর করা", "ru": "отвергать" },
+    "exampleVerses": ["2:6", "2:161", "3:12"]
+  },
+  {
+    "id": "root_7",
+    "root": "ع ب د",
+    "meaning": "ibadet etmek, kul olmak",
+    "frequency": 275,
+    "derivedForms": [
+      { "arabic": "عَبَدَ", "translation": "ibadet etti", "pattern": "فَعَلَ", "occurrences": 143 },
+      { "arabic": "عَبْد", "translation": "kul", "pattern": "فَعْل", "occurrences": 96 },
+      { "arabic": "عِبَادَة", "translation": "ibadet", "pattern": "فِعَالَة", "occurrences": 5 }
+    ],
+    "translations": { "en": "to worship, to serve", "tr": "ibadet etmek, kulluk", "ur": "عبادت کرنا", "hi": "इबादत करना", "id": "beribadah", "bn": "ইবাদত করা", "ru": "поклоняться" },
+    "exampleVerses": ["1:5", "2:21", "51:56"]
+  },
+  {
+    "id": "root_8",
+    "root": "ج ع ل",
+    "meaning": "kılmak, yapmak",
+    "frequency": 346,
+    "derivedForms": [
+      { "arabic": "جَعَلَ", "translation": "kıldı, yaptı", "pattern": "فَعَلَ", "occurrences": 346 }
+    ],
+    "translations": { "en": "to make, to place", "tr": "kılmak, yapmak", "ur": "بنانا", "hi": "बनाना", "id": "menjadikan", "bn": "তৈরি করা", "ru": "делать" },
+    "exampleVerses": ["2:22", "6:1", "21:30"]
+  },
+  {
+    "id": "root_9",
+    "root": "خ ل ق",
+    "meaning": "yaratmak",
+    "frequency": 261,
+    "derivedForms": [
+      { "arabic": "خَلَقَ", "translation": "yarattı", "pattern": "فَعَلَ", "occurrences": 173 },
+      { "arabic": "خَلْق", "translation": "yaratılış", "pattern": "فَعْل", "occurrences": 46 },
+      { "arabic": "خَالِق", "translation": "Yaratan", "pattern": "فَاعِل", "occurrences": 8 },
+      { "arabic": "خَلَّاق", "translation": "çokça yaratan", "pattern": "فَعَّال", "occurrences": 2 }
+    ],
+    "translations": { "en": "to create", "tr": "yaratmak", "ur": "پیدا کرنا", "hi": "बनाना, पैदा करना", "id": "menciptakan", "bn": "সৃষ্টি করা", "ru": "создавать" },
+    "exampleVerses": ["96:1", "2:29", "6:102"]
+  },
+  {
+    "id": "root_10",
+    "root": "ن ز ل",
+    "meaning": "indirmek",
+    "frequency": 293,
+    "derivedForms": [
+      { "arabic": "نَزَلَ", "translation": "indi", "pattern": "فَعَلَ", "occurrences": 30 },
+      { "arabic": "أَنْزَلَ", "translation": "indirdi", "pattern": "أَفْعَلَ", "occurrences": 183 },
+      { "arabic": "نَزَّلَ", "translation": "peyderpey indirdi", "pattern": "فَعَّلَ", "occurrences": 31 },
+      { "arabic": "تَنْزِيل", "translation": "indirme", "pattern": "تَفْعِيل", "occurrences": 12 }
+    ],
+    "translations": { "en": "to send down, to reveal", "tr": "indirmek", "ur": "نازل کرنا", "hi": "उतारना", "id": "menurunkan", "bn": "নাযিল করা", "ru": "ниспослать" },
+    "exampleVerses": ["2:4", "3:3", "97:1"]
+  },
+  {
+    "id": "root_11",
+    "root": "ك ت ب",
+    "meaning": "yazmak",
+    "frequency": 319,
+    "derivedForms": [
+      { "arabic": "كَتَبَ", "translation": "yazdı", "pattern": "فَعَلَ", "occurrences": 62 },
+      { "arabic": "كِتَاب", "translation": "kitap", "pattern": "فِعَال", "occurrences": 230 },
+      { "arabic": "كَاتِب", "translation": "yazıcı", "pattern": "فَاعِل", "occurrences": 3 }
+    ],
+    "translations": { "en": "to write", "tr": "yazmak", "ur": "لکھنا", "hi": "लिखना", "id": "menulis", "bn": "লেখা", "ru": "писать" },
+    "exampleVerses": ["2:2", "2:89", "5:44"]
+  },
+  {
+    "id": "root_12",
+    "root": "ر ح م",
+    "meaning": "merhamet etmek",
+    "frequency": 339,
+    "derivedForms": [
+      { "arabic": "رَحِمَ", "translation": "merhamet etti", "pattern": "فَعِلَ", "occurrences": 30 },
+      { "arabic": "رَحْمَة", "translation": "rahmet", "pattern": "فَعْلَة", "occurrences": 114 },
+      { "arabic": "رَحْمَٰن", "translation": "Rahman", "pattern": "فَعْلَان", "occurrences": 57 },
+      { "arabic": "رَحِيم", "translation": "Rahim", "pattern": "فَعِيل", "occurrences": 114 },
+      { "arabic": "أَرْحَم", "translation": "en merhametli", "pattern": "أَفْعَل", "occurrences": 4 }
+    ],
+    "translations": { "en": "to have mercy", "tr": "merhamet etmek", "ur": "رحم کرنا", "hi": "रहम करना", "id": "menyayangi", "bn": "দয়া করা", "ru": "быть милосердным" },
+    "exampleVerses": ["1:1", "1:3", "2:163"]
+  },
+  {
+    "id": "root_13",
+    "root": "ه د ي",
+    "meaning": "hidayet etmek",
+    "frequency": 316,
+    "derivedForms": [
+      { "arabic": "هَدَىٰ", "translation": "hidayet etti", "pattern": "فَعَلَ", "occurrences": 116 },
+      { "arabic": "هُدًى", "translation": "hidayet", "pattern": "فُعَل", "occurrences": 79 },
+      { "arabic": "هَدِيَّة", "translation": "hediye", "pattern": "فَعِيلَة", "occurrences": 2 },
+      { "arabic": "مُهْتَدٍ", "translation": "hidayete eren", "pattern": "مُفْتَعِل", "occurrences": 11 }
+    ],
+    "translations": { "en": "to guide", "tr": "hidayet etmek, yol göstermek", "ur": "ہدایت دینا", "hi": "हिदायत करना", "id": "membimbing", "bn": "হেদায়েত দেওয়া", "ru": "направлять" },
+    "exampleVerses": ["1:6", "2:2", "2:213"]
+  },
+  {
+    "id": "root_14",
+    "root": "ص ل و",
+    "meaning": "namaz kılmak, dua",
+    "frequency": 99,
+    "derivedForms": [
+      { "arabic": "صَلَّىٰ", "translation": "namaz kıldı", "pattern": "فَعَّلَ", "occurrences": 28 },
+      { "arabic": "صَلَاة", "translation": "namaz", "pattern": "فَعَالَة", "occurrences": 67 },
+      { "arabic": "مُصَلٍّ", "translation": "namaz kılan", "pattern": "مُفَعِّل", "occurrences": 4 }
+    ],
+    "translations": { "en": "to pray", "tr": "namaz kılmak", "ur": "نماز پڑھنا", "hi": "नमाज़ पढ़ना", "id": "shalat", "bn": "নামায পড়া", "ru": "молиться" },
+    "exampleVerses": ["2:3", "2:43", "11:114"]
+  },
+  {
+    "id": "root_15",
+    "root": "ز ك و",
+    "meaning": "temizlemek, arınmak",
+    "frequency": 59,
+    "derivedForms": [
+      { "arabic": "زَكَاة", "translation": "zekat", "pattern": "فَعَالَة", "occurrences": 32 },
+      { "arabic": "زَكَّىٰ", "translation": "temizledi", "pattern": "فَعَّلَ", "occurrences": 12 },
+      { "arabic": "تَزَكَّىٰ", "translation": "arındı", "pattern": "تَفَعَّلَ", "occurrences": 5 }
+    ],
+    "translations": { "en": "to purify", "tr": "temizlemek, arınmak", "ur": "پاک کرنا", "hi": "पवित्र करना", "id": "membersihkan", "bn": "পরিশুদ্ধ করা", "ru": "очищать" },
+    "exampleVerses": ["2:43", "91:9", "87:14"]
+  },
+  {
+    "id": "root_16",
+    "root": "ص و م",
+    "meaning": "oruç tutmak",
+    "frequency": 14,
+    "derivedForms": [
+      { "arabic": "صَامَ", "translation": "oruç tuttu", "pattern": "فَعَلَ", "occurrences": 2 },
+      { "arabic": "صِيَام", "translation": "oruç", "pattern": "فِعَال", "occurrences": 8 },
+      { "arabic": "صَوْم", "translation": "oruç", "pattern": "فَعْل", "occurrences": 1 }
+    ],
+    "translations": { "en": "to fast", "tr": "oruç tutmak", "ur": "روزہ رکھنا", "hi": "रोज़ा रखना", "id": "berpuasa", "bn": "রোজা রাখা", "ru": "поститься" },
+    "exampleVerses": ["2:183", "2:184", "2:185"]
+  },
+  {
+    "id": "root_17",
+    "root": "ح ج ج",
+    "meaning": "hac yapmak",
+    "frequency": 33,
+    "derivedForms": [
+      { "arabic": "حَجَّ", "translation": "hac yaptı", "pattern": "فَعَلَ", "occurrences": 4 },
+      { "arabic": "حَجّ", "translation": "hac", "pattern": "فَعْل", "occurrences": 11 },
+      { "arabic": "حُجَّة", "translation": "hüccet, delil", "pattern": "فُعْلَة", "occurrences": 16 }
+    ],
+    "translations": { "en": "to perform hajj, to argue", "tr": "hac yapmak, delil sunmak", "ur": "حج کرنا", "hi": "हज करना", "id": "berhaji", "bn": "হজ করা", "ru": "совершать хадж" },
+    "exampleVerses": ["2:196", "2:197", "3:97"]
+  },
+  {
+    "id": "root_18",
+    "root": "ا ر ض",
+    "meaning": "yer, toprak",
+    "frequency": 461,
+    "derivedForms": [
+      { "arabic": "أَرْض", "translation": "yeryüzü", "pattern": "فَعْل", "occurrences": 461 }
+    ],
+    "translations": { "en": "earth, land", "tr": "yeryüzü, toprak", "ur": "زمین", "hi": "ज़मीन", "id": "bumi", "bn": "পৃথিবী", "ru": "земля" },
+    "exampleVerses": ["2:22", "7:10", "15:19"]
+  },
+  {
+    "id": "root_19",
+    "root": "س م و",
+    "meaning": "yükselmek, gök",
+    "frequency": 381,
+    "derivedForms": [
+      { "arabic": "سَمَاء", "translation": "gök", "pattern": "فَعَال", "occurrences": 310 },
+      { "arabic": "اسْم", "translation": "isim", "pattern": "اِفْع", "occurrences": 48 },
+      { "arabic": "سَمَّىٰ", "translation": "isimlendirdi", "pattern": "فَعَّلَ", "occurrences": 12 }
+    ],
+    "translations": { "en": "to be elevated, sky", "tr": "yükselmek, gök", "ur": "آسمان", "hi": "आसमान", "id": "langit", "bn": "আকাশ", "ru": "небо" },
+    "exampleVerses": ["2:22", "2:29", "67:3"]
+  },
+  {
+    "id": "root_20",
+    "root": "ن ف س",
+    "meaning": "nefis, can",
+    "frequency": 295,
+    "derivedForms": [
+      { "arabic": "نَفْس", "translation": "nefis, can", "pattern": "فَعْل", "occurrences": 295 }
+    ],
+    "translations": { "en": "soul, self", "tr": "nefis, can, öz", "ur": "نفس، جان", "hi": "नफ़्स, जान", "id": "jiwa", "bn": "আত্মা", "ru": "душа" },
+    "exampleVerses": ["2:48", "3:185", "91:7"]
+  },
+  {
+    "id": "root_21",
+    "root": "ن و ر",
+    "meaning": "aydınlatmak, nur",
+    "frequency": 194,
+    "derivedForms": [
+      { "arabic": "نُور", "translation": "nur, ışık", "pattern": "فُعْل", "occurrences": 43 },
+      { "arabic": "نَار", "translation": "ateş", "pattern": "فَعْل", "occurrences": 145 },
+      { "arabic": "مُنِير", "translation": "aydınlatan", "pattern": "مُفْعِل", "occurrences": 6 }
+    ],
+    "translations": { "en": "light, fire", "tr": "nur, ışık", "ur": "نور", "hi": "नूर, रौशनी", "id": "cahaya", "bn": "আলো", "ru": "свет" },
+    "exampleVerses": ["24:35", "2:17", "57:12"]
+  },
+  {
+    "id": "root_22",
+    "root": "ا ي ي",
+    "meaning": "ayet, işaret",
+    "frequency": 382,
+    "derivedForms": [
+      { "arabic": "آيَة", "translation": "ayet, işaret", "pattern": "فَعْلَة", "occurrences": 382 }
+    ],
+    "translations": { "en": "sign, verse", "tr": "ayet, işaret", "ur": "آیت، نشانی", "hi": "आयत, निशानी", "id": "ayat, tanda", "bn": "আয়াত, নিদর্শন", "ru": "знамение, аят" },
+    "exampleVerses": ["2:39", "2:106", "3:7"]
+  },
+  {
+    "id": "root_23",
+    "root": "ي و م",
+    "meaning": "gün",
+    "frequency": 475,
+    "derivedForms": [
+      { "arabic": "يَوْم", "translation": "gün", "pattern": "فَعْل", "occurrences": 475 }
+    ],
+    "translations": { "en": "day", "tr": "gün", "ur": "دن", "hi": "दिन", "id": "hari", "bn": "দিন", "ru": "день" },
+    "exampleVerses": ["1:4", "2:8", "3:9"]
+  },
+  {
+    "id": "root_24",
+    "root": "ق ل ب",
+    "meaning": "kalp, döndürmek",
+    "frequency": 168,
+    "derivedForms": [
+      { "arabic": "قَلْب", "translation": "kalp", "pattern": "فَعْل", "occurrences": 132 },
+      { "arabic": "قَلَّبَ", "translation": "döndürdü", "pattern": "فَعَّلَ", "occurrences": 6 },
+      { "arabic": "انْقَلَبَ", "translation": "döndü", "pattern": "اِنْفَعَلَ", "occurrences": 5 }
+    ],
+    "translations": { "en": "heart, to turn", "tr": "kalp, çevirmek", "ur": "دل", "hi": "दिल", "id": "hati", "bn": "হৃদয়", "ru": "сердце" },
+    "exampleVerses": ["2:7", "2:10", "3:8"]
+  },
+  {
+    "id": "root_25",
+    "root": "ع ذ ب",
+    "meaning": "azap",
+    "frequency": 373,
+    "derivedForms": [
+      { "arabic": "عَذَاب", "translation": "azap", "pattern": "فَعَال", "occurrences": 322 },
+      { "arabic": "عَذَّبَ", "translation": "azap etti", "pattern": "فَعَّلَ", "occurrences": 30 },
+      { "arabic": "مُعَذِّب", "translation": "azap eden", "pattern": "مُفَعِّل", "occurrences": 2 }
+    ],
+    "translations": { "en": "to punish", "tr": "azap etmek", "ur": "عذاب دینا", "hi": "अज़ाब देना", "id": "menyiksa", "bn": "শাস্তি দেওয়া", "ru": "наказывать" },
+    "exampleVerses": ["2:7", "2:10", "3:21"]
+  },
+  {
+    "id": "root_26",
+    "root": "ج ن ن",
+    "meaning": "cennet, örtmek",
+    "frequency": 201,
+    "derivedForms": [
+      { "arabic": "جَنَّة", "translation": "cennet, bahçe", "pattern": "فَعْلَة", "occurrences": 147 },
+      { "arabic": "جِنّ", "translation": "cin", "pattern": "فِعْل", "occurrences": 32 },
+      { "arabic": "جُنُون", "translation": "delilik", "pattern": "فُعُول", "occurrences": 5 }
+    ],
+    "translations": { "en": "paradise, to conceal", "tr": "cennet, örtmek", "ur": "جنت", "hi": "जन्नत", "id": "surga", "bn": "জান্নাত", "ru": "рай" },
+    "exampleVerses": ["2:25", "2:35", "55:46"]
+  },
+  {
+    "id": "root_27",
+    "root": "ح ق ق",
+    "meaning": "gerçek, hak",
+    "frequency": 287,
+    "derivedForms": [
+      { "arabic": "حَقّ", "translation": "hak, gerçek", "pattern": "فَعْل", "occurrences": 247 },
+      { "arabic": "حَقِيق", "translation": "layık", "pattern": "فَعِيل", "occurrences": 1 },
+      { "arabic": "أَحَقّ", "translation": "daha haklı", "pattern": "أَفْعَل", "occurrences": 10 }
+    ],
+    "translations": { "en": "truth, right", "tr": "hak, gerçek", "ur": "حق", "hi": "हक़, सच", "id": "kebenaran", "bn": "সত্য, হক", "ru": "истина, право" },
+    "exampleVerses": ["2:26", "2:42", "3:60"]
+  },
+  {
+    "id": "root_28",
+    "root": "ش ر ك",
+    "meaning": "ortak koşmak",
+    "frequency": 168,
+    "derivedForms": [
+      { "arabic": "أَشْرَكَ", "translation": "ortak koştu", "pattern": "أَفْعَلَ", "occurrences": 48 },
+      { "arabic": "شِرْك", "translation": "şirk", "pattern": "فِعْل", "occurrences": 1 },
+      { "arabic": "مُشْرِك", "translation": "müşrik", "pattern": "مُفْعِل", "occurrences": 44 },
+      { "arabic": "شَرِيك", "translation": "ortak", "pattern": "فَعِيل", "occurrences": 19 }
+    ],
+    "translations": { "en": "to associate, to share", "tr": "ortak koşmak, şirk", "ur": "شرک کرنا", "hi": "शिर्क करना", "id": "menyekutukan", "bn": "শির্ক করা", "ru": "придавать сотоварищей" },
+    "exampleVerses": ["4:48", "6:163", "2:22"]
+  },
+  {
+    "id": "root_29",
+    "root": "ص ب ر",
+    "meaning": "sabretmek",
+    "frequency": 103,
+    "derivedForms": [
+      { "arabic": "صَبَرَ", "translation": "sabretti", "pattern": "فَعَلَ", "occurrences": 47 },
+      { "arabic": "صَبْر", "translation": "sabır", "pattern": "فَعْل", "occurrences": 21 },
+      { "arabic": "صَابِر", "translation": "sabreden", "pattern": "فَاعِل", "occurrences": 22 },
+      { "arabic": "صَبَّار", "translation": "çok sabreden", "pattern": "فَعَّال", "occurrences": 4 }
+    ],
+    "translations": { "en": "to be patient", "tr": "sabretmek", "ur": "صبر کرنا", "hi": "सब्र करना", "id": "bersabar", "bn": "ধৈর্য ধরা", "ru": "терпеть" },
+    "exampleVerses": ["2:45", "2:153", "3:200"]
+  },
+  {
+    "id": "root_30",
+    "root": "ش ك ر",
+    "meaning": "şükretmek",
+    "frequency": 75,
+    "derivedForms": [
+      { "arabic": "شَكَرَ", "translation": "şükretti", "pattern": "فَعَلَ", "occurrences": 33 },
+      { "arabic": "شُكْر", "translation": "şükür", "pattern": "فُعْل", "occurrences": 8 },
+      { "arabic": "شَكُور", "translation": "çok şükreden", "pattern": "فَعُول", "occurrences": 12 },
+      { "arabic": "شَاكِر", "translation": "şükreden", "pattern": "فَاعِل", "occurrences": 8 }
+    ],
+    "translations": { "en": "to be grateful", "tr": "şükretmek", "ur": "شکر کرنا", "hi": "शुक्र करना", "id": "bersyukur", "bn": "শুকর করা", "ru": "благодарить" },
+    "exampleVerses": ["2:152", "14:7", "31:12"]
+  },
+  {
+    "id": "root_31",
+    "root": "ت و ب",
+    "meaning": "tövbe etmek",
+    "frequency": 87,
+    "derivedForms": [
+      { "arabic": "تَابَ", "translation": "tövbe etti", "pattern": "فَعَلَ", "occurrences": 61 },
+      { "arabic": "تَوْبَة", "translation": "tövbe", "pattern": "فَعْلَة", "occurrences": 14 },
+      { "arabic": "تَوَّاب", "translation": "tövbeleri kabul eden", "pattern": "فَعَّال", "occurrences": 11 }
+    ],
+    "translations": { "en": "to repent", "tr": "tövbe etmek", "ur": "توبہ کرنا", "hi": "तौबा करना", "id": "bertobat", "bn": "তওবা করা", "ru": "каяться" },
+    "exampleVerses": ["2:37", "2:54", "9:118"]
+  },
+  {
+    "id": "root_32",
+    "root": "ظ ل م",
+    "meaning": "zulmetmek",
+    "frequency": 315,
+    "derivedForms": [
+      { "arabic": "ظَلَمَ", "translation": "zulmetti", "pattern": "فَعَلَ", "occurrences": 110 },
+      { "arabic": "ظُلْم", "translation": "zulüm", "pattern": "فُعْل", "occurrences": 32 },
+      { "arabic": "ظَالِم", "translation": "zalim", "pattern": "فَاعِل", "occurrences": 126 },
+      { "arabic": "ظُلُمَات", "translation": "karanlıklar", "pattern": "فُعُلَات", "occurrences": 23 }
+    ],
+    "translations": { "en": "to wrong, to oppress", "tr": "zulmetmek", "ur": "ظلم کرنا", "hi": "ज़ुल्म करना", "id": "berbuat zalim", "bn": "জুলুম করা", "ru": "притеснять" },
+    "exampleVerses": ["2:35", "2:54", "3:57"]
+  },
+  {
+    "id": "root_33",
+    "root": "ع د ل",
+    "meaning": "adalet, dengelemek",
+    "frequency": 28,
+    "derivedForms": [
+      { "arabic": "عَدَلَ", "translation": "adalet etti", "pattern": "فَعَلَ", "occurrences": 8 },
+      { "arabic": "عَدْل", "translation": "adalet", "pattern": "فَعْل", "occurrences": 13 },
+      { "arabic": "عَادِل", "translation": "adil", "pattern": "فَاعِل", "occurrences": 0 }
+    ],
+    "translations": { "en": "to be just", "tr": "adalet etmek", "ur": "عدل کرنا", "hi": "इंसाफ़ करना", "id": "berlaku adil", "bn": "ন্যায় করা", "ru": "справедливость" },
+    "exampleVerses": ["4:58", "5:8", "16:90"]
+  },
+  {
+    "id": "root_34",
+    "root": "ق ر ا",
+    "meaning": "okumak",
+    "frequency": 88,
+    "derivedForms": [
+      { "arabic": "قَرَأَ", "translation": "okudu", "pattern": "فَعَلَ", "occurrences": 16 },
+      { "arabic": "قُرْآن", "translation": "Kur'an", "pattern": "فُعْلَان", "occurrences": 70 }
+    ],
+    "translations": { "en": "to read, to recite", "tr": "okumak", "ur": "پڑھنا", "hi": "पढ़ना", "id": "membaca", "bn": "পড়া", "ru": "читать" },
+    "exampleVerses": ["96:1", "17:78", "75:17"]
+  },
+  {
+    "id": "root_35",
+    "root": "د ع و",
+    "meaning": "çağırmak, dua etmek",
+    "frequency": 212,
+    "derivedForms": [
+      { "arabic": "دَعَا", "translation": "çağırdı, dua etti", "pattern": "فَعَلَ", "occurrences": 174 },
+      { "arabic": "دُعَاء", "translation": "dua", "pattern": "فُعَال", "occurrences": 13 },
+      { "arabic": "دَاعِي", "translation": "çağırıcı", "pattern": "فَاعِل", "occurrences": 6 }
+    ],
+    "translations": { "en": "to call, to pray", "tr": "çağırmak, dua etmek", "ur": "بلانا، دعا کرنا", "hi": "बुलाना, दुआ करना", "id": "memanggil, berdoa", "bn": "ডাকা, দোয়া করা", "ru": "призывать, молить" },
+    "exampleVerses": ["2:186", "40:60", "3:38"]
+  },
+  {
+    "id": "root_36",
+    "root": "ن ب ا",
+    "meaning": "haber vermek",
+    "frequency": 160,
+    "derivedForms": [
+      { "arabic": "نَبَأ", "translation": "haber", "pattern": "فَعَل", "occurrences": 30 },
+      { "arabic": "نَبِيّ", "translation": "peygamber", "pattern": "فَعِيل", "occurrences": 75 },
+      { "arabic": "أَنْبَأَ", "translation": "haber verdi", "pattern": "أَفْعَلَ", "occurrences": 15 }
+    ],
+    "translations": { "en": "to inform, prophet", "tr": "haber vermek, peygamber", "ur": "خبر دینا", "hi": "ख़बर देना", "id": "memberitahu", "bn": "খবর দেওয়া", "ru": "сообщить" },
+    "exampleVerses": ["2:31", "3:39", "6:50"]
+  },
+  {
+    "id": "root_37",
+    "root": "ر س ل",
+    "meaning": "göndermek",
+    "frequency": 513,
+    "derivedForms": [
+      { "arabic": "أَرْسَلَ", "translation": "gönderdi", "pattern": "أَفْعَلَ", "occurrences": 180 },
+      { "arabic": "رَسُول", "translation": "elçi, rasul", "pattern": "فَعُول", "occurrences": 236 },
+      { "arabic": "رِسَالَة", "translation": "risalet", "pattern": "فِعَالَة", "occurrences": 10 },
+      { "arabic": "مُرْسَل", "translation": "gönderilen", "pattern": "مُفْعَل", "occurrences": 25 }
+    ],
+    "translations": { "en": "to send, messenger", "tr": "göndermek, elçi", "ur": "بھیجنا", "hi": "भेजना", "id": "mengutus", "bn": "পাঠানো", "ru": "посылать" },
+    "exampleVerses": ["2:129", "3:144", "33:40"]
+  },
+  {
+    "id": "root_38",
+    "root": "ح ي ي",
+    "meaning": "yaşamak, hayat",
+    "frequency": 184,
+    "derivedForms": [
+      { "arabic": "حَيَاة", "translation": "hayat", "pattern": "فَعَالَة", "occurrences": 76 },
+      { "arabic": "حَيّ", "translation": "diri", "pattern": "فَعّ", "occurrences": 18 },
+      { "arabic": "أَحْيَا", "translation": "diriltti", "pattern": "أَفْعَلَ", "occurrences": 34 }
+    ],
+    "translations": { "en": "to live", "tr": "yaşamak", "ur": "جینا", "hi": "जीना", "id": "hidup", "bn": "বাঁচা", "ru": "жить" },
+    "exampleVerses": ["2:28", "2:255", "3:27"]
+  },
+  {
+    "id": "root_39",
+    "root": "م و ت",
+    "meaning": "ölmek",
+    "frequency": 165,
+    "derivedForms": [
+      { "arabic": "مَاتَ", "translation": "öldü", "pattern": "فَعَلَ", "occurrences": 53 },
+      { "arabic": "مَوْت", "translation": "ölüm", "pattern": "فَعْل", "occurrences": 66 },
+      { "arabic": "مَيِّت", "translation": "ölü", "pattern": "فَعِّل", "occurrences": 23 },
+      { "arabic": "أَمَاتَ", "translation": "öldürdü", "pattern": "أَفْعَلَ", "occurrences": 6 }
+    ],
+    "translations": { "en": "to die", "tr": "ölmek", "ur": "مرنا", "hi": "मरना", "id": "mati", "bn": "মরা", "ru": "умирать" },
+    "exampleVerses": ["2:28", "3:145", "3:185"]
+  },
+  {
+    "id": "root_40",
+    "root": "ع م ل",
+    "meaning": "iş yapmak, amel",
+    "frequency": 360,
+    "derivedForms": [
+      { "arabic": "عَمِلَ", "translation": "yaptı, amel etti", "pattern": "فَعِلَ", "occurrences": 276 },
+      { "arabic": "عَمَل", "translation": "amel, iş", "pattern": "فَعَل", "occurrences": 58 },
+      { "arabic": "عَامِل", "translation": "yapan", "pattern": "فَاعِل", "occurrences": 5 }
+    ],
+    "translations": { "en": "to do, to work", "tr": "iş yapmak, amel etmek", "ur": "عمل کرنا", "hi": "अमल करना", "id": "beramal", "bn": "আমল করা", "ru": "совершать деяние" },
+    "exampleVerses": ["2:25", "2:62", "18:110"]
+  },
+  {
+    "id": "root_41",
+    "root": "ا ت ي",
+    "meaning": "gelmek, vermek",
+    "frequency": 549,
+    "derivedForms": [
+      { "arabic": "أَتَى", "translation": "geldi", "pattern": "فَعَلَ", "occurrences": 264 },
+      { "arabic": "آتَى", "translation": "verdi", "pattern": "أَفْعَلَ", "occurrences": 257 },
+      { "arabic": "إِيتَاء", "translation": "verme", "pattern": "إِفْعَال", "occurrences": 7 }
+    ],
+    "translations": { "en": "to come, to give", "tr": "gelmek, vermek", "ur": "آنا، دینا", "hi": "आना, देना", "id": "datang, memberi", "bn": "আসা, দেওয়া", "ru": "приходить, давать" },
+    "exampleVerses": ["2:43", "2:177", "4:54"]
+  },
+  {
+    "id": "root_42",
+    "root": "د خ ل",
+    "meaning": "girmek",
+    "frequency": 126,
+    "derivedForms": [
+      { "arabic": "دَخَلَ", "translation": "girdi", "pattern": "فَعَلَ", "occurrences": 73 },
+      { "arabic": "أَدْخَلَ", "translation": "soktu", "pattern": "أَفْعَلَ", "occurrences": 39 },
+      { "arabic": "مُدْخَل", "translation": "giriş yeri", "pattern": "مُفْعَل", "occurrences": 3 }
+    ],
+    "translations": { "en": "to enter", "tr": "girmek", "ur": "داخل ہونا", "hi": "दाख़िल होना", "id": "masuk", "bn": "প্রবেশ করা", "ru": "входить" },
+    "exampleVerses": ["2:58", "4:13", "5:23"]
+  },
+  {
+    "id": "root_43",
+    "root": "خ ر ج",
+    "meaning": "çıkmak",
+    "frequency": 181,
+    "derivedForms": [
+      { "arabic": "خَرَجَ", "translation": "çıktı", "pattern": "فَعَلَ", "occurrences": 90 },
+      { "arabic": "أَخْرَجَ", "translation": "çıkardı", "pattern": "أَفْعَلَ", "occurrences": 65 },
+      { "arabic": "خُرُوج", "translation": "çıkış", "pattern": "فُعُول", "occurrences": 3 }
+    ],
+    "translations": { "en": "to exit, to bring out", "tr": "çıkmak, çıkarmak", "ur": "نکلنا", "hi": "निकलना", "id": "keluar", "bn": "বের হওয়া", "ru": "выходить" },
+    "exampleVerses": ["2:22", "2:61", "7:25"]
+  },
+  {
+    "id": "root_44",
+    "root": "ا ك ل",
+    "meaning": "yemek",
+    "frequency": 109,
+    "derivedForms": [
+      { "arabic": "أَكَلَ", "translation": "yedi", "pattern": "فَعَلَ", "occurrences": 82 },
+      { "arabic": "أَكْل", "translation": "yeme", "pattern": "فَعْل", "occurrences": 14 }
+    ],
+    "translations": { "en": "to eat", "tr": "yemek", "ur": "کھانا", "hi": "खाना", "id": "makan", "bn": "খাওয়া", "ru": "есть" },
+    "exampleVerses": ["2:35", "2:168", "5:3"]
+  },
+  {
+    "id": "root_45",
+    "root": "س م ع",
+    "meaning": "duymak, işitmek",
+    "frequency": 185,
+    "derivedForms": [
+      { "arabic": "سَمِعَ", "translation": "duydu", "pattern": "فَعِلَ", "occurrences": 81 },
+      { "arabic": "سَمِيع", "translation": "işiten", "pattern": "فَعِيل", "occurrences": 47 },
+      { "arabic": "سَمْع", "translation": "kulak, işitme", "pattern": "فَعْل", "occurrences": 29 }
+    ],
+    "translations": { "en": "to hear", "tr": "duymak, işitmek", "ur": "سننا", "hi": "सुनना", "id": "mendengar", "bn": "শোনা", "ru": "слышать" },
+    "exampleVerses": ["2:7", "2:181", "58:1"]
+  },
+  {
+    "id": "root_46",
+    "root": "ب ص ر",
+    "meaning": "görmek, basiret",
+    "frequency": 148,
+    "derivedForms": [
+      { "arabic": "أَبْصَرَ", "translation": "gördü", "pattern": "أَفْعَلَ", "occurrences": 12 },
+      { "arabic": "بَصَر", "translation": "görme", "pattern": "فَعَل", "occurrences": 31 },
+      { "arabic": "بَصِير", "translation": "gören", "pattern": "فَعِيل", "occurrences": 51 },
+      { "arabic": "بَصِيرَة", "translation": "basiret", "pattern": "فَعِيلَة", "occurrences": 2 }
+    ],
+    "translations": { "en": "to see, sight", "tr": "görmek, basiret", "ur": "دیکھنا", "hi": "देखना", "id": "melihat", "bn": "দেখা", "ru": "видеть" },
+    "exampleVerses": ["2:7", "2:17", "67:19"]
+  },
+  {
+    "id": "root_47",
+    "root": "ف ت ح",
+    "meaning": "açmak, fethetmek",
+    "frequency": 38,
+    "derivedForms": [
+      { "arabic": "فَتَحَ", "translation": "açtı", "pattern": "فَعَلَ", "occurrences": 19 },
+      { "arabic": "فَتْح", "translation": "fetih", "pattern": "فَعْل", "occurrences": 8 },
+      { "arabic": "فَتَّاح", "translation": "çokça açan", "pattern": "فَعَّال", "occurrences": 1 },
+      { "arabic": "مُفْتَتَح", "translation": "açılmış", "pattern": "مُفْتَعَل", "occurrences": 0 }
+    ],
+    "translations": { "en": "to open, to conquer", "tr": "açmak, fethetmek", "ur": "کھولنا، فتح کرنا", "hi": "खोलना, फ़तह करना", "id": "membuka", "bn": "খোলা, বিজয় করা", "ru": "открывать" },
+    "exampleVerses": ["48:1", "110:1", "7:89"]
+  },
+  {
+    "id": "root_48",
+    "root": "و ح ي",
+    "meaning": "vahiy, ilham",
+    "frequency": 78,
+    "derivedForms": [
+      { "arabic": "أَوْحَى", "translation": "vahyetti", "pattern": "أَفْعَلَ", "occurrences": 63 },
+      { "arabic": "وَحْي", "translation": "vahiy", "pattern": "فَعْل", "occurrences": 6 }
+    ],
+    "translations": { "en": "to reveal, to inspire", "tr": "vahyetmek, ilham", "ur": "وحی کرنا", "hi": "वह्य करना", "id": "mewahyukan", "bn": "ওহী করা", "ru": "внушать" },
+    "exampleVerses": ["4:163", "42:51", "53:4"]
+  },
+  {
+    "id": "root_49",
+    "root": "ق د ر",
+    "meaning": "güç, takdir",
+    "frequency": 132,
+    "derivedForms": [
+      { "arabic": "قَدَرَ", "translation": "takdir etti", "pattern": "فَعَلَ", "occurrences": 21 },
+      { "arabic": "قَدِيرَ", "translation": "güçlü", "pattern": "فَعِيل", "occurrences": 45 },
+      { "arabic": "قَدْر", "translation": "kadir, değer", "pattern": "فَعْل", "occurrences": 18 },
+      { "arabic": "قُدْرَة", "translation": "kudret", "pattern": "فُعْلَة", "occurrences": 3 }
+    ],
+    "translations": { "en": "to determine, power", "tr": "güç, takdir etmek", "ur": "قدرت رکھنا", "hi": "क़ुदरत", "id": "berkuasa", "bn": "ক্ষমতা", "ru": "мочь, определять" },
+    "exampleVerses": ["2:20", "97:1", "6:91"]
+  },
+  {
+    "id": "root_50",
+    "root": "ح م د",
+    "meaning": "övmek, hamd",
+    "frequency": 68,
+    "derivedForms": [
+      { "arabic": "حَمِدَ", "translation": "övdü", "pattern": "فَعِلَ", "occurrences": 3 },
+      { "arabic": "حَمْد", "translation": "hamd", "pattern": "فَعْل", "occurrences": 43 },
+      { "arabic": "حَمِيد", "translation": "övülmeye layık", "pattern": "فَعِيل", "occurrences": 17 },
+      { "arabic": "مُحَمَّد", "translation": "Muhammed", "pattern": "مُفَعَّل", "occurrences": 4 }
+    ],
+    "translations": { "en": "to praise", "tr": "övmek, hamd etmek", "ur": "حمد کرنا", "hi": "हम्द करना", "id": "memuji", "bn": "প্রশংসা করা", "ru": "восхвалять" },
+    "exampleVerses": ["1:2", "17:111", "33:40"]
+  },
+  {
+    "id": "root_51",
+    "root": "ن ص ر",
+    "meaning": "yardım etmek",
+    "frequency": 158,
+    "derivedForms": [
+      { "arabic": "نَصَرَ", "translation": "yardım etti", "pattern": "فَعَلَ", "occurrences": 64 },
+      { "arabic": "نَصْر", "translation": "zafer, yardım", "pattern": "فَعْل", "occurrences": 22 },
+      { "arabic": "نَصِير", "translation": "yardımcı", "pattern": "فَعِيل", "occurrences": 20 },
+      { "arabic": "أَنْصَار", "translation": "yardımcılar", "pattern": "أَفْعَال", "occurrences": 12 }
+    ],
+    "translations": { "en": "to help, to give victory", "tr": "yardım etmek, zafer", "ur": "مدد کرنا", "hi": "मदद करना", "id": "menolong", "bn": "সাহায্য করা", "ru": "помогать" },
+    "exampleVerses": ["2:214", "3:126", "110:1"]
+  },
+  {
+    "id": "root_52",
+    "root": "ب ع ث",
+    "meaning": "diriltmek, göndermek",
+    "frequency": 65,
+    "derivedForms": [
+      { "arabic": "بَعَثَ", "translation": "gönderdi, diriltti", "pattern": "فَعَلَ", "occurrences": 56 },
+      { "arabic": "بَعْث", "translation": "diriliş", "pattern": "فَعْل", "occurrences": 1 },
+      { "arabic": "مَبْعُوث", "translation": "gönderilmiş", "pattern": "مَفْعُول", "occurrences": 0 }
+    ],
+    "translations": { "en": "to resurrect, to send", "tr": "diriltmek, göndermek", "ur": "اٹھانا، بھیجنا", "hi": "उठाना, भेजना", "id": "membangkitkan", "bn": "পুনরুত্থিত করা", "ru": "воскрешать" },
+    "exampleVerses": ["2:56", "2:213", "16:36"]
+  },
+  {
+    "id": "root_53",
+    "root": "ح ك م",
+    "meaning": "hükmetmek, hikmet",
+    "frequency": 210,
+    "derivedForms": [
+      { "arabic": "حَكَمَ", "translation": "hükmetti", "pattern": "فَعَلَ", "occurrences": 53 },
+      { "arabic": "حُكْم", "translation": "hüküm", "pattern": "فُعْل", "occurrences": 56 },
+      { "arabic": "حِكْمَة", "translation": "hikmet", "pattern": "فِعْلَة", "occurrences": 20 },
+      { "arabic": "حَكِيم", "translation": "hikmet sahibi", "pattern": "فَعِيل", "occurrences": 97 }
+    ],
+    "translations": { "en": "to judge, wisdom", "tr": "hükmetmek, hikmet", "ur": "فیصلہ کرنا", "hi": "फ़ैसला करना", "id": "menghukumi", "bn": "বিচার করা", "ru": "судить, мудрость" },
+    "exampleVerses": ["2:129", "2:269", "3:6"]
+  },
+  {
+    "id": "root_54",
+    "root": "و ع د",
+    "meaning": "vadetmek",
+    "frequency": 152,
+    "derivedForms": [
+      { "arabic": "وَعَدَ", "translation": "vaadetti", "pattern": "فَعَلَ", "occurrences": 46 },
+      { "arabic": "وَعْد", "translation": "vaad", "pattern": "فَعْل", "occurrences": 50 },
+      { "arabic": "مِيعَاد", "translation": "buluşma yeri/zamanı", "pattern": "مِفْعَال", "occurrences": 11 },
+      { "arabic": "مَوْعِد", "translation": "söz verilen yer", "pattern": "مَفْعِل", "occurrences": 5 }
+    ],
+    "translations": { "en": "to promise", "tr": "vadetmek, söz vermek", "ur": "وعدہ کرنا", "hi": "वादा करना", "id": "menjanjikan", "bn": "প্রতিশ্রুতি দেওয়া", "ru": "обещать" },
+    "exampleVerses": ["2:80", "3:9", "4:122"]
+  },
+  {
+    "id": "root_55",
+    "root": "ا ن س",
+    "meaning": "insan",
+    "frequency": 241,
+    "derivedForms": [
+      { "arabic": "إِنْسَان", "translation": "insan", "pattern": "إِفْعَال", "occurrences": 65 },
+      { "arabic": "نَاس", "translation": "insanlar", "pattern": "فَاعِل", "occurrences": 176 }
+    ],
+    "translations": { "en": "human being", "tr": "insan", "ur": "انسان", "hi": "इंसान", "id": "manusia", "bn": "মানুষ", "ru": "человек" },
+    "exampleVerses": ["2:8", "4:1", "114:1"]
+  },
+  {
+    "id": "root_56",
+    "root": "ف ع ل",
+    "meaning": "yapmak",
+    "frequency": 108,
+    "derivedForms": [
+      { "arabic": "فَعَلَ", "translation": "yaptı", "pattern": "فَعَلَ", "occurrences": 83 },
+      { "arabic": "فِعْل", "translation": "fiil", "pattern": "فِعْل", "occurrences": 2 },
+      { "arabic": "فَعَّال", "translation": "çok yapan", "pattern": "فَعَّال", "occurrences": 2 }
+    ],
+    "translations": { "en": "to do", "tr": "yapmak", "ur": "کرنا", "hi": "करना", "id": "berbuat", "bn": "করা", "ru": "делать" },
+    "exampleVerses": ["2:71", "3:135", "21:73"]
+  },
+  {
+    "id": "root_57",
+    "root": "ر ز ق",
+    "meaning": "rızık vermek",
+    "frequency": 123,
+    "derivedForms": [
+      { "arabic": "رَزَقَ", "translation": "rızık verdi", "pattern": "فَعَلَ", "occurrences": 54 },
+      { "arabic": "رِزْق", "translation": "rızık", "pattern": "فِعْل", "occurrences": 55 },
+      { "arabic": "رَزَّاق", "translation": "çok rızık veren", "pattern": "فَعَّال", "occurrences": 1 }
+    ],
+    "translations": { "en": "to provide", "tr": "rızık vermek", "ur": "رزق دینا", "hi": "रिज़्क़ देना", "id": "memberi rezeki", "bn": "রিযিক দেওয়া", "ru": "наделять уделом" },
+    "exampleVerses": ["2:3", "2:22", "2:25"]
+  },
+  {
+    "id": "root_58",
+    "root": "ح ر م",
+    "meaning": "haram kılmak",
+    "frequency": 83,
+    "derivedForms": [
+      { "arabic": "حَرَّمَ", "translation": "haram kıldı", "pattern": "فَعَّلَ", "occurrences": 39 },
+      { "arabic": "حَرَام", "translation": "haram", "pattern": "فَعَال", "occurrences": 29 },
+      { "arabic": "مُحَرَّم", "translation": "haram kılınmış", "pattern": "مُفَعَّل", "occurrences": 4 }
+    ],
+    "translations": { "en": "to forbid", "tr": "haram kılmak", "ur": "حرام کرنا", "hi": "हराम करना", "id": "mengharamkan", "bn": "হারাম করা", "ru": "запрещать" },
+    "exampleVerses": ["2:173", "5:3", "6:151"]
+  },
+  {
+    "id": "root_59",
+    "root": "ح ل ل",
+    "meaning": "helal kılmak, çözmek",
+    "frequency": 51,
+    "derivedForms": [
+      { "arabic": "أَحَلَّ", "translation": "helal kıldı", "pattern": "أَفْعَلَ", "occurrences": 14 },
+      { "arabic": "حَلَال", "translation": "helal", "pattern": "فَعَال", "occurrences": 5 }
+    ],
+    "translations": { "en": "to make lawful", "tr": "helal kılmak", "ur": "حلال کرنا", "hi": "हलाल करना", "id": "menghalalkan", "bn": "হালাল করা", "ru": "дозволять" },
+    "exampleVerses": ["2:275", "3:50", "5:87"]
+  },
+  {
+    "id": "root_60",
+    "root": "ا خ ذ",
+    "meaning": "almak, tutmak",
+    "frequency": 273,
+    "derivedForms": [
+      { "arabic": "أَخَذَ", "translation": "aldı", "pattern": "فَعَلَ", "occurrences": 224 },
+      { "arabic": "اتَّخَذَ", "translation": "edindi", "pattern": "اِفْتَعَلَ", "occurrences": 49 }
+    ],
+    "translations": { "en": "to take, to seize", "tr": "almak, tutmak", "ur": "لینا، پکڑنا", "hi": "लेना, पकड़ना", "id": "mengambil", "bn": "নেওয়া, ধরা", "ru": "брать" },
+    "exampleVerses": ["2:63", "2:255", "7:172"]
+  },
+  {
+    "id": "root_61",
+    "root": "ف س د",
+    "meaning": "bozulmak, fesat",
+    "frequency": 50,
+    "derivedForms": [
+      { "arabic": "أَفْسَدَ", "translation": "bozdu", "pattern": "أَفْعَلَ", "occurrences": 22 },
+      { "arabic": "فَسَاد", "translation": "fesat, bozgunculuk", "pattern": "فَعَال", "occurrences": 18 },
+      { "arabic": "مُفْسِد", "translation": "bozguncu", "pattern": "مُفْعِل", "occurrences": 8 }
+    ],
+    "translations": { "en": "to corrupt", "tr": "bozulmak, fesat", "ur": "بگاڑنا", "hi": "बिगाड़ना", "id": "merusak", "bn": "বিপর্যয় সৃষ্টি করা", "ru": "портить" },
+    "exampleVerses": ["2:11", "2:30", "7:56"]
+  },
+  {
+    "id": "root_62",
+    "root": "ص ل ح",
+    "meaning": "ıslah etmek, düzeltmek",
+    "frequency": 180,
+    "derivedForms": [
+      { "arabic": "أَصْلَحَ", "translation": "düzeltti", "pattern": "أَفْعَلَ", "occurrences": 18 },
+      { "arabic": "صَالِح", "translation": "salih, iyi", "pattern": "فَاعِل", "occurrences": 131 },
+      { "arabic": "صُلْح", "translation": "barış", "pattern": "فُعْل", "occurrences": 4 },
+      { "arabic": "إِصْلَاح", "translation": "ıslah", "pattern": "إِفْعَال", "occurrences": 6 }
+    ],
+    "translations": { "en": "to be righteous, to reform", "tr": "düzeltmek, salih olmak", "ur": "اصلاح کرنا", "hi": "सुधारना", "id": "memperbaiki", "bn": "সংশোধন করা", "ru": "быть праведным" },
+    "exampleVerses": ["2:11", "2:62", "7:170"]
+  },
+  {
+    "id": "root_63",
+    "root": "ا خ ر",
+    "meaning": "son, diğer, ertelemek",
+    "frequency": 250,
+    "derivedForms": [
+      { "arabic": "آخِرَة", "translation": "ahiret", "pattern": "فَاعِلَة", "occurrences": 115 },
+      { "arabic": "آخَر", "translation": "diğer, başka", "pattern": "فَاعَل", "occurrences": 96 },
+      { "arabic": "أَخَّرَ", "translation": "erteledi", "pattern": "فَعَّلَ", "occurrences": 11 }
+    ],
+    "translations": { "en": "last, other, to delay", "tr": "son, diğer, ertelemek", "ur": "آخرت، دوسرا", "hi": "आख़िरत, दूसरा", "id": "akhirat, lain", "bn": "আখিরাত, অন্য", "ru": "последний, другой" },
+    "exampleVerses": ["2:4", "2:8", "2:86"]
+  },
+  {
+    "id": "root_64",
+    "root": "س ب ح",
+    "meaning": "tenzih etmek, yüzmek",
+    "frequency": 92,
+    "derivedForms": [
+      { "arabic": "سَبَّحَ", "translation": "tenzih etti", "pattern": "فَعَّلَ", "occurrences": 48 },
+      { "arabic": "سُبْحَان", "translation": "Sübhan (tenzih)", "pattern": "فُعْلَان", "occurrences": 41 },
+      { "arabic": "تَسْبِيح", "translation": "tespih", "pattern": "تَفْعِيل", "occurrences": 3 }
+    ],
+    "translations": { "en": "to glorify", "tr": "tenzih etmek, tesbih", "ur": "تسبیح کرنا", "hi": "तस्बीह करना", "id": "bertasbih", "bn": "তাসবিহ করা", "ru": "прославлять" },
+    "exampleVerses": ["2:32", "17:1", "87:1"]
+  },
+  {
+    "id": "root_65",
+    "root": "و ل ي",
+    "meaning": "dost, veli",
+    "frequency": 233,
+    "derivedForms": [
+      { "arabic": "وَلِيّ", "translation": "dost, veli", "pattern": "فَعِيل", "occurrences": 77 },
+      { "arabic": "تَوَلَّى", "translation": "yüz çevirdi", "pattern": "تَفَعَّلَ", "occurrences": 59 },
+      { "arabic": "مَوْلَى", "translation": "Mevla, efendi", "pattern": "مَفْعَل", "occurrences": 18 }
+    ],
+    "translations": { "en": "guardian, ally", "tr": "dost, veli, koruyucu", "ur": "ولی، دوست", "hi": "वली, दोस्त", "id": "wali, pelindung", "bn": "ওলী, বন্ধু", "ru": "покровитель" },
+    "exampleVerses": ["2:107", "2:257", "3:68"]
+  },
+  {
+    "id": "root_66",
+    "root": "ع ق ل",
+    "meaning": "akletmek, düşünmek",
+    "frequency": 49,
+    "derivedForms": [
+      { "arabic": "عَقَلَ", "translation": "akıllandı", "pattern": "فَعَلَ", "occurrences": 49 },
+      { "arabic": "عَقْل", "translation": "akıl", "pattern": "فَعْل", "occurrences": 0 }
+    ],
+    "translations": { "en": "to reason, to understand", "tr": "akletmek, düşünmek", "ur": "عقل کرنا", "hi": "अक़्ल करना", "id": "berakal", "bn": "আকল করা", "ru": "разуметь" },
+    "exampleVerses": ["2:44", "2:73", "6:32"]
+  },
+  {
+    "id": "root_67",
+    "root": "ف ك ر",
+    "meaning": "düşünmek, tefekkür",
+    "frequency": 18,
+    "derivedForms": [
+      { "arabic": "تَفَكَّرَ", "translation": "düşündü", "pattern": "تَفَعَّلَ", "occurrences": 17 },
+      { "arabic": "فِكْر", "translation": "düşünce", "pattern": "فِعْل", "occurrences": 1 }
+    ],
+    "translations": { "en": "to reflect, to think", "tr": "düşünmek, tefekkür", "ur": "سوچنا", "hi": "सोचना", "id": "berpikir", "bn": "চিন্তা করা", "ru": "размышлять" },
+    "exampleVerses": ["2:219", "3:191", "16:44"]
+  },
+  {
+    "id": "root_68",
+    "root": "ذ ك ر",
+    "meaning": "anmak, hatırlamak",
+    "frequency": 292,
+    "derivedForms": [
+      { "arabic": "ذَكَرَ", "translation": "andı", "pattern": "فَعَلَ", "occurrences": 166 },
+      { "arabic": "ذِكْر", "translation": "zikir", "pattern": "فِعْل", "occurrences": 76 },
+      { "arabic": "ذَكَر", "translation": "erkek", "pattern": "فَعَل", "occurrences": 18 },
+      { "arabic": "تَذْكِرَة", "translation": "hatırlatma", "pattern": "تَفْعِلَة", "occurrences": 9 }
+    ],
+    "translations": { "en": "to remember, to mention", "tr": "anmak, hatırlamak", "ur": "یاد کرنا", "hi": "याद करना", "id": "mengingat", "bn": "স্মরণ করা", "ru": "поминать" },
+    "exampleVerses": ["2:152", "13:28", "33:41"]
+  },
+  {
+    "id": "root_69",
+    "root": "ح س ن",
+    "meaning": "güzel, iyilik",
+    "frequency": 194,
+    "derivedForms": [
+      { "arabic": "حَسَنَة", "translation": "iyilik", "pattern": "فَعَلَة", "occurrences": 41 },
+      { "arabic": "حَسَن", "translation": "güzel", "pattern": "فَعَل", "occurrences": 36 },
+      { "arabic": "أَحْسَنَ", "translation": "güzel yaptı", "pattern": "أَفْعَلَ", "occurrences": 28 },
+      { "arabic": "إِحْسَان", "translation": "ihsan", "pattern": "إِفْعَال", "occurrences": 12 }
+    ],
+    "translations": { "en": "good, beautiful", "tr": "güzel, iyilik", "ur": "اچھا", "hi": "अच्छा", "id": "baik", "bn": "সুন্দর, ভালো", "ru": "хороший" },
+    "exampleVerses": ["2:201", "4:85", "16:90"]
+  },
+  {
+    "id": "root_70",
+    "root": "س و ا",
+    "meaning": "kötülük, eşitlik",
+    "frequency": 167,
+    "derivedForms": [
+      { "arabic": "سَيِّئَة", "translation": "kötülük, günah", "pattern": "فَعِّلَة", "occurrences": 70 },
+      { "arabic": "سُوء", "translation": "kötülük", "pattern": "فُعْل", "occurrences": 47 },
+      { "arabic": "سَوَاء", "translation": "eşit", "pattern": "فَعَال", "occurrences": 27 }
+    ],
+    "translations": { "en": "evil, equal", "tr": "kötülük, eşitlik", "ur": "برائی", "hi": "बुराई", "id": "keburukan", "bn": "মন্দ", "ru": "зло" },
+    "exampleVerses": ["2:81", "3:30", "4:85"]
+  },
+  {
+    "id": "root_71",
+    "root": "ب ي ن",
+    "meaning": "açıklamak, arasında",
+    "frequency": 523,
+    "derivedForms": [
+      { "arabic": "بَيَّنَ", "translation": "açıkladı", "pattern": "فَعَّلَ", "occurrences": 14 },
+      { "arabic": "بَيِّنَة", "translation": "açık delil", "pattern": "فَعِّلَة", "occurrences": 52 },
+      { "arabic": "بَيْن", "translation": "arasında", "pattern": "فَعْل", "occurrences": 382 },
+      { "arabic": "مُبِين", "translation": "apaçık", "pattern": "مُفْعِل", "occurrences": 119 }
+    ],
+    "translations": { "en": "to make clear, between", "tr": "açıklamak, arasında", "ur": "واضح کرنا", "hi": "बयान करना", "id": "menjelaskan", "bn": "বর্ণনা করা", "ru": "разъяснять" },
+    "exampleVerses": ["2:159", "2:168", "3:103"]
+  },
+  {
+    "id": "root_72",
+    "root": "ا م ر",
+    "meaning": "emretmek, iş",
+    "frequency": 248,
+    "derivedForms": [
+      { "arabic": "أَمَرَ", "translation": "emretti", "pattern": "فَعَلَ", "occurrences": 109 },
+      { "arabic": "أَمْر", "translation": "emir, iş", "pattern": "فَعْل", "occurrences": 139 }
+    ],
+    "translations": { "en": "to command, matter", "tr": "emretmek, iş", "ur": "حکم دینا", "hi": "हुक्म देना", "id": "memerintahkan", "bn": "আদেশ দেওয়া", "ru": "повелевать" },
+    "exampleVerses": ["2:27", "2:67", "7:54"]
+  },
+  {
+    "id": "root_73",
+    "root": "ن ه ي",
+    "meaning": "yasaklamak, nehyetmek",
+    "frequency": 56,
+    "derivedForms": [
+      { "arabic": "نَهَى", "translation": "yasakladı", "pattern": "فَعَلَ", "occurrences": 36 },
+      { "arabic": "نَهْي", "translation": "yasak", "pattern": "فَعْل", "occurrences": 4 },
+      { "arabic": "مُنْتَهَى", "translation": "son nokta", "pattern": "مُفْتَعَل", "occurrences": 2 }
+    ],
+    "translations": { "en": "to forbid, to prohibit", "tr": "yasaklamak, nehyetmek", "ur": "روکنا", "hi": "रोकना", "id": "melarang", "bn": "নিষেধ করা", "ru": "запрещать" },
+    "exampleVerses": ["3:104", "7:157", "79:40"]
+  },
+  {
+    "id": "root_74",
+    "root": "م ل ك",
+    "meaning": "sahip olmak, hükümdar",
+    "frequency": 206,
+    "derivedForms": [
+      { "arabic": "مَلَكَ", "translation": "sahip oldu", "pattern": "فَعَلَ", "occurrences": 30 },
+      { "arabic": "مُلْك", "translation": "mülk, hükümranlık", "pattern": "فُعْل", "occurrences": 48 },
+      { "arabic": "مَلِك", "translation": "kral, hükümdar", "pattern": "فَعِل", "occurrences": 15 },
+      { "arabic": "مَلَك", "translation": "melek", "pattern": "فَعَل", "occurrences": 88 }
+    ],
+    "translations": { "en": "to own, king", "tr": "sahip olmak, hükümdar", "ur": "مالک ہونا", "hi": "मालिक होना", "id": "memiliki", "bn": "মালিক হওয়া", "ru": "владеть" },
+    "exampleVerses": ["1:4", "2:102", "3:26"]
+  },
+  {
+    "id": "root_75",
+    "root": "ب ن ي",
+    "meaning": "inşa etmek, oğul",
+    "frequency": 182,
+    "derivedForms": [
+      { "arabic": "بَنَى", "translation": "inşa etti", "pattern": "فَعَلَ", "occurrences": 10 },
+      { "arabic": "ابْن", "translation": "oğul", "pattern": "اِفْع", "occurrences": 161 },
+      { "arabic": "بُنْيَان", "translation": "bina", "pattern": "فُعْلَان", "occurrences": 6 }
+    ],
+    "translations": { "en": "to build, son", "tr": "inşa etmek, oğul", "ur": "بنانا، بیٹا", "hi": "बनाना, बेटा", "id": "membangun, anak", "bn": "তৈরি করা, পুত্র", "ru": "строить, сын" },
+    "exampleVerses": ["2:40", "2:125", "37:102"]
+  },
+  {
+    "id": "root_76",
+    "root": "ع ز ز",
+    "meaning": "güçlü, aziz",
+    "frequency": 120,
+    "derivedForms": [
+      { "arabic": "عَزِيز", "translation": "güçlü, aziz", "pattern": "فَعِيل", "occurrences": 92 },
+      { "arabic": "عِزَّة", "translation": "izzet, güç", "pattern": "فِعْلَة", "occurrences": 12 },
+      { "arabic": "أَعَزَّ", "translation": "güçlendirdi", "pattern": "أَفْعَلَ", "occurrences": 4 }
+    ],
+    "translations": { "en": "mighty, dear", "tr": "güçlü, aziz", "ur": "عزت والا", "hi": "इज़्ज़तवाला", "id": "mulia", "bn": "মহাপরাক্রমশালী", "ru": "могучий" },
+    "exampleVerses": ["2:129", "2:209", "3:6"]
+  },
+  {
+    "id": "root_77",
+    "root": "ك ب ر",
+    "meaning": "büyük olmak",
+    "frequency": 161,
+    "derivedForms": [
+      { "arabic": "كَبِيرَ", "translation": "büyük", "pattern": "فَعِيل", "occurrences": 67 },
+      { "arabic": "أَكْبَر", "translation": "daha büyük, en büyük", "pattern": "أَفْعَل", "occurrences": 43 },
+      { "arabic": "كِبْر", "translation": "kibir", "pattern": "فِعْل", "occurrences": 7 },
+      { "arabic": "تَكَبَّرَ", "translation": "büyüklendi", "pattern": "تَفَعَّلَ", "occurrences": 11 }
+    ],
+    "translations": { "en": "to be great, big", "tr": "büyük olmak", "ur": "بڑا ہونا", "hi": "बड़ा होना", "id": "besar", "bn": "বড় হওয়া", "ru": "быть великим" },
+    "exampleVerses": ["2:34", "2:45", "4:31"]
+  },
+  {
+    "id": "root_78",
+    "root": "ص غ ر",
+    "meaning": "küçük olmak",
+    "frequency": 23,
+    "derivedForms": [
+      { "arabic": "صَغِير", "translation": "küçük", "pattern": "فَعِيل", "occurrences": 12 },
+      { "arabic": "أَصْغَر", "translation": "daha küçük", "pattern": "أَفْعَل", "occurrences": 3 },
+      { "arabic": "صَاغِر", "translation": "küçülen, boyun eğen", "pattern": "فَاعِل", "occurrences": 4 }
+    ],
+    "translations": { "en": "to be small", "tr": "küçük olmak", "ur": "چھوٹا ہونا", "hi": "छोटा होना", "id": "kecil", "bn": "ছোট হওয়া", "ru": "быть маленьким" },
+    "exampleVerses": ["2:282", "10:61", "34:3"]
+  },
+  {
+    "id": "root_79",
+    "root": "ق و م",
+    "meaning": "kalkmak, kavim",
+    "frequency": 660,
+    "derivedForms": [
+      { "arabic": "قَامَ", "translation": "kalktı", "pattern": "فَعَلَ", "occurrences": 43 },
+      { "arabic": "قَوْم", "translation": "kavim, topluluk", "pattern": "فَعْل", "occurrences": 383 },
+      { "arabic": "قِيَامَة", "translation": "kıyamet", "pattern": "فِعَالَة", "occurrences": 70 },
+      { "arabic": "مَقَام", "translation": "makam", "pattern": "مَفْعَل", "occurrences": 19 },
+      { "arabic": "مُسْتَقِيم", "translation": "dosdoğru", "pattern": "مُسْتَفْعِل", "occurrences": 37 }
+    ],
+    "translations": { "en": "to stand, people", "tr": "kalkmak, kavim", "ur": "کھڑا ہونا، قوم", "hi": "खड़ा होना, क़ौम", "id": "berdiri, kaum", "bn": "দাঁড়ানো, কওম", "ru": "вставать, народ" },
+    "exampleVerses": ["1:6", "2:54", "3:97"]
+  },
+  {
+    "id": "root_80",
+    "root": "ح ي ث",
+    "meaning": "nerede, yerde",
+    "frequency": 0,
+    "derivedForms": [
+      { "arabic": "حَيْثُ", "translation": "nerede, yerde ki", "pattern": "ظرف مكان", "occurrences": 32 }
+    ],
+    "translations": { "en": "where", "tr": "nerede, yerde", "ur": "جہاں", "hi": "जहाँ", "id": "dimana", "bn": "যেখানে", "ru": "где" },
+    "exampleVerses": ["2:35", "2:58", "2:150"]
+  },
+  {
+    "id": "root_81",
+    "root": "ك و ن",
+    "meaning": "olmak, var olmak",
+    "frequency": 1390,
+    "derivedForms": [
+      { "arabic": "كَانَ", "translation": "oldu, idi", "pattern": "فَعَلَ", "occurrences": 1358 },
+      { "arabic": "كُنْ", "translation": "ol", "pattern": "فُعْ", "occurrences": 8 },
+      { "arabic": "مَكَان", "translation": "yer, mekan", "pattern": "مَفْعَل", "occurrences": 20 }
+    ],
+    "translations": { "en": "to be, to exist", "tr": "olmak", "ur": "ہونا", "hi": "होना", "id": "menjadi", "bn": "হওয়া", "ru": "быть" },
+    "exampleVerses": ["2:34", "3:59", "36:82"]
+  },
+  {
+    "id": "root_82",
+    "root": "و ق ي",
+    "meaning": "korumak, sakınmak",
+    "frequency": 258,
+    "derivedForms": [
+      { "arabic": "اتَّقَى", "translation": "sakındı, korundu", "pattern": "اِفْتَعَلَ", "occurrences": 166 },
+      { "arabic": "تَقْوَى", "translation": "takva", "pattern": "تَفْعَل", "occurrences": 17 },
+      { "arabic": "مُتَّقٍ", "translation": "takva sahibi", "pattern": "مُفْتَعِل", "occurrences": 49 }
+    ],
+    "translations": { "en": "to be conscious, to protect", "tr": "sakınmak, korumak", "ur": "تقویٰ اختیار کرنا", "hi": "तक़वा", "id": "bertakwa", "bn": "তাকওয়া অবলম্বন করা", "ru": "остерегаться" },
+    "exampleVerses": ["2:2", "2:21", "2:194"]
+  },
+  {
+    "id": "root_83",
+    "root": "ط و ع",
+    "meaning": "itaat etmek",
+    "frequency": 76,
+    "derivedForms": [
+      { "arabic": "أَطَاعَ", "translation": "itaat etti", "pattern": "أَفْعَلَ", "occurrences": 54 },
+      { "arabic": "طَاعَة", "translation": "itaat", "pattern": "فَعَالَة", "occurrences": 5 },
+      { "arabic": "تَطَوَّعَ", "translation": "gönüllü yaptı", "pattern": "تَفَعَّلَ", "occurrences": 3 }
+    ],
+    "translations": { "en": "to obey", "tr": "itaat etmek", "ur": "اطاعت کرنا", "hi": "इताअत करना", "id": "mentaati", "bn": "আনুগত্য করা", "ru": "повиноваться" },
+    "exampleVerses": ["3:32", "4:59", "24:54"]
+  },
+  {
+    "id": "root_84",
+    "root": "ع ص ي",
+    "meaning": "isyan etmek",
+    "frequency": 33,
+    "derivedForms": [
+      { "arabic": "عَصَى", "translation": "isyan etti", "pattern": "فَعَلَ", "occurrences": 18 },
+      { "arabic": "مَعْصِيَة", "translation": "günah, isyan", "pattern": "مَفْعِلَة", "occurrences": 5 },
+      { "arabic": "عَاصٍ", "translation": "asi", "pattern": "فَاعِل", "occurrences": 3 }
+    ],
+    "translations": { "en": "to disobey", "tr": "isyan etmek", "ur": "نافرمانی کرنا", "hi": "नाफ़रमानी करना", "id": "bermaksiat", "bn": "অবাধ্যতা করা", "ru": "ослушаться" },
+    "exampleVerses": ["2:36", "4:14", "20:121"]
+  },
+  {
+    "id": "root_85",
+    "root": "ج ه د",
+    "meaning": "çaba göstermek, cihad",
+    "frequency": 41,
+    "derivedForms": [
+      { "arabic": "جَاهَدَ", "translation": "cihad etti", "pattern": "فَاعَلَ", "occurrences": 28 },
+      { "arabic": "جِهَاد", "translation": "cihad", "pattern": "فِعَال", "occurrences": 4 },
+      { "arabic": "مُجَاهِد", "translation": "mücahid", "pattern": "مُفَاعِل", "occurrences": 5 }
+    ],
+    "translations": { "en": "to strive", "tr": "çabalamak, cihad etmek", "ur": "جہاد کرنا", "hi": "जिहाद करना", "id": "berjihad", "bn": "জিহাদ করা", "ru": "усердствовать" },
+    "exampleVerses": ["2:218", "9:41", "29:69"]
+  },
+  {
+    "id": "root_86",
+    "root": "غ ف ر",
+    "meaning": "bağışlamak, örtmek",
+    "frequency": 234,
+    "derivedForms": [
+      { "arabic": "غَفَرَ", "translation": "bağışladı", "pattern": "فَعَلَ", "occurrences": 93 },
+      { "arabic": "مَغْفِرَة", "translation": "bağışlanma", "pattern": "مَفْعِلَة", "occurrences": 34 },
+      { "arabic": "غَفُور", "translation": "çok bağışlayan", "pattern": "فَعُول", "occurrences": 91 },
+      { "arabic": "غَفَّار", "translation": "çokça bağışlayan", "pattern": "فَعَّار", "occurrences": 5 }
+    ],
+    "translations": { "en": "to forgive", "tr": "bağışlamak", "ur": "بخشنا", "hi": "माफ़ करना", "id": "mengampuni", "bn": "ক্ষমা করা", "ru": "прощать" },
+    "exampleVerses": ["2:199", "3:31", "4:48"]
+  },
+  {
+    "id": "root_87",
+    "root": "ق ب ل",
+    "meaning": "kabul etmek, karşı",
+    "frequency": 172,
+    "derivedForms": [
+      { "arabic": "قَبْل", "translation": "önce", "pattern": "فَعْل", "occurrences": 125 },
+      { "arabic": "قَبِلَ", "translation": "kabul etti", "pattern": "فَعِلَ", "occurrences": 12 },
+      { "arabic": "اسْتَقْبَلَ", "translation": "karşıladı", "pattern": "اِسْتَفْعَلَ", "occurrences": 2 },
+      { "arabic": "قِبْلَة", "translation": "kıble", "pattern": "فِعْلَة", "occurrences": 4 }
+    ],
+    "translations": { "en": "to accept, before", "tr": "kabul etmek, önce", "ur": "قبول کرنا", "hi": "क़बूल करना", "id": "menerima", "bn": "গ্রহণ করা", "ru": "принимать" },
+    "exampleVerses": ["2:127", "2:142", "5:27"]
+  },
+  {
+    "id": "root_88",
+    "root": "ب ع د",
+    "meaning": "sonra, uzak",
+    "frequency": 255,
+    "derivedForms": [
+      { "arabic": "بَعْد", "translation": "sonra", "pattern": "فَعْل", "occurrences": 197 },
+      { "arabic": "بَعِيد", "translation": "uzak", "pattern": "فَعِيل", "occurrences": 18 },
+      { "arabic": "أَبْعَد", "translation": "daha uzak", "pattern": "أَفْعَل", "occurrences": 3 }
+    ],
+    "translations": { "en": "after, far", "tr": "sonra, uzak", "ur": "بعد", "hi": "बाद", "id": "sesudah", "bn": "পরে", "ru": "после" },
+    "exampleVerses": ["2:27", "2:52", "2:92"]
+  },
+  {
+    "id": "root_89",
+    "root": "ر ج ع",
+    "meaning": "dönmek",
+    "frequency": 104,
+    "derivedForms": [
+      { "arabic": "رَجَعَ", "translation": "döndü", "pattern": "فَعَلَ", "occurrences": 66 },
+      { "arabic": "رُجُوع", "translation": "dönüş", "pattern": "فُعُول", "occurrences": 5 },
+      { "arabic": "مَرْجِع", "translation": "dönüş yeri", "pattern": "مَفْعِل", "occurrences": 8 }
+    ],
+    "translations": { "en": "to return", "tr": "dönmek, geri gelmek", "ur": "لوٹنا", "hi": "लौटना", "id": "kembali", "bn": "ফিরে আসা", "ru": "возвращаться" },
+    "exampleVerses": ["2:28", "2:46", "3:83"]
+  },
+  {
+    "id": "root_90",
+    "root": "ك ذ ب",
+    "meaning": "yalanlamak",
+    "frequency": 176,
+    "derivedForms": [
+      { "arabic": "كَذَبَ", "translation": "yalanladı", "pattern": "فَعَلَ", "occurrences": 34 },
+      { "arabic": "كَذَّبَ", "translation": "yalanladı (şiddetli)", "pattern": "فَعَّلَ", "occurrences": 90 },
+      { "arabic": "كَذِب", "translation": "yalan", "pattern": "فَعِل", "occurrences": 22 },
+      { "arabic": "كَاذِب", "translation": "yalancı", "pattern": "فَاعِل", "occurrences": 13 }
+    ],
+    "translations": { "en": "to deny, to lie", "tr": "yalanlamak, yalan söylemek", "ur": "جھوٹ بولنا", "hi": "झूठ बोलना", "id": "mendustakan", "bn": "মিথ্যা বলা", "ru": "отрицать, лгать" },
+    "exampleVerses": ["2:10", "3:61", "6:21"]
+  },
+  {
+    "id": "root_91",
+    "root": "ص د ق",
+    "meaning": "doğru söylemek",
+    "frequency": 155,
+    "derivedForms": [
+      { "arabic": "صَدَقَ", "translation": "doğru söyledi", "pattern": "فَعَلَ", "occurrences": 31 },
+      { "arabic": "صِدْق", "translation": "doğruluk", "pattern": "فِعْل", "occurrences": 11 },
+      { "arabic": "صَادِق", "translation": "doğru sözlü", "pattern": "فَاعِل", "occurrences": 18 },
+      { "arabic": "صَدَقَة", "translation": "sadaka", "pattern": "فَعَلَة", "occurrences": 18 },
+      { "arabic": "تَصْدِيق", "translation": "tasdik", "pattern": "تَفْعِيل", "occurrences": 8 }
+    ],
+    "translations": { "en": "to be truthful", "tr": "doğru söylemek", "ur": "سچ بولنا", "hi": "सच बोलना", "id": "berkata benar", "bn": "সত্য বলা", "ru": "быть правдивым" },
+    "exampleVerses": ["2:23", "2:177", "9:119"]
+  },
+  {
+    "id": "root_92",
+    "root": "س ب ل",
+    "meaning": "yol",
+    "frequency": 176,
+    "derivedForms": [
+      { "arabic": "سَبِيل", "translation": "yol", "pattern": "فَعِيل", "occurrences": 176 }
+    ],
+    "translations": { "en": "way, path", "tr": "yol", "ur": "راستہ", "hi": "रास्ता", "id": "jalan", "bn": "পথ", "ru": "путь" },
+    "exampleVerses": ["1:6", "2:154", "2:190"]
+  },
+  {
+    "id": "root_93",
+    "root": "ص ر ط",
+    "meaning": "doğru yol",
+    "frequency": 45,
+    "derivedForms": [
+      { "arabic": "صِرَاط", "translation": "sırat, doğru yol", "pattern": "فِعَال", "occurrences": 45 }
+    ],
+    "translations": { "en": "path, straight way", "tr": "doğru yol, sırat", "ur": "سیدھا راستہ", "hi": "सीधा रास्ता", "id": "jalan yang lurus", "bn": "সিরাতুল মুস্তাকিম", "ru": "прямой путь" },
+    "exampleVerses": ["1:6", "2:142", "3:51"]
+  },
+  {
+    "id": "root_94",
+    "root": "ن ع م",
+    "meaning": "nimet, evet",
+    "frequency": 143,
+    "derivedForms": [
+      { "arabic": "نِعْمَة", "translation": "nimet", "pattern": "فِعْلَة", "occurrences": 78 },
+      { "arabic": "أَنْعَمَ", "translation": "nimet verdi", "pattern": "أَفْعَلَ", "occurrences": 22 },
+      { "arabic": "نَعِيم", "translation": "nimet, bolluk", "pattern": "فَعِيل", "occurrences": 16 }
+    ],
+    "translations": { "en": "blessing, to bestow", "tr": "nimet", "ur": "نعمت", "hi": "नेमत", "id": "nikmat", "bn": "নেয়ামত", "ru": "благо" },
+    "exampleVerses": ["1:7", "2:40", "14:34"]
+  },
+  {
+    "id": "root_95",
+    "root": "ف ض ل",
+    "meaning": "üstünlük, fazilet",
+    "frequency": 104,
+    "derivedForms": [
+      { "arabic": "فَضْل", "translation": "fazilet, ihsan", "pattern": "فَعْل", "occurrences": 67 },
+      { "arabic": "فَضَّلَ", "translation": "üstün kıldı", "pattern": "فَعَّلَ", "occurrences": 21 },
+      { "arabic": "أَفْضَل", "translation": "daha üstün", "pattern": "أَفْعَل", "occurrences": 2 }
+    ],
+    "translations": { "en": "grace, to prefer", "tr": "fazilet, üstünlük", "ur": "فضل", "hi": "फ़ज़्ल", "id": "karunia", "bn": "অনুগ্রহ", "ru": "благо, предпочтение" },
+    "exampleVerses": ["2:47", "2:251", "4:32"]
+  },
+  {
+    "id": "root_96",
+    "root": "ب ر ر",
+    "meaning": "iyilik, birr",
+    "frequency": 32,
+    "derivedForms": [
+      { "arabic": "بِرّ", "translation": "iyilik, birr", "pattern": "فِعْل", "occurrences": 17 },
+      { "arabic": "بَرّ", "translation": "iyilik sahibi", "pattern": "فَعْل", "occurrences": 4 },
+      { "arabic": "أَبْرَار", "translation": "iyi kimseler", "pattern": "أَفْعَال", "occurrences": 6 }
+    ],
+    "translations": { "en": "righteousness", "tr": "iyilik, hayır", "ur": "نیکی", "hi": "नेकी", "id": "kebaikan", "bn": "কল্যাণ", "ru": "благочестие" },
+    "exampleVerses": ["2:177", "3:92", "76:5"]
+  },
+  {
+    "id": "root_97",
+    "root": "و ح د",
+    "meaning": "bir, birlemek",
+    "frequency": 70,
+    "derivedForms": [
+      { "arabic": "وَاحِد", "translation": "bir, tek", "pattern": "فَاعِل", "occurrences": 66 },
+      { "arabic": "أَحَد", "translation": "bir", "pattern": "أَفْعَل", "occurrences": 85 },
+      { "arabic": "وَحْدَه", "translation": "yalnızca", "pattern": "فَعْل", "occurrences": 6 }
+    ],
+    "translations": { "en": "one, to unify", "tr": "bir, birlemek", "ur": "ایک", "hi": "एक", "id": "satu", "bn": "এক", "ru": "один" },
+    "exampleVerses": ["2:133", "2:163", "112:1"]
+  },
+  {
+    "id": "root_98",
+    "root": "ق ر ب",
+    "meaning": "yaklaşmak",
+    "frequency": 96,
+    "derivedForms": [
+      { "arabic": "قَرُبَ", "translation": "yaklaştı", "pattern": "فَعُلَ", "occurrences": 11 },
+      { "arabic": "قَرِيب", "translation": "yakın", "pattern": "فَعِيل", "occurrences": 35 },
+      { "arabic": "قُرْبَان", "translation": "kurban", "pattern": "فُعْلَان", "occurrences": 3 },
+      { "arabic": "تَقَرَّبَ", "translation": "yaklaştı", "pattern": "تَفَعَّلَ", "occurrences": 3 }
+    ],
+    "translations": { "en": "to be near", "tr": "yaklaşmak", "ur": "قریب ہونا", "hi": "क़रीब होना", "id": "mendekati", "bn": "নিকটবর্তী হওয়া", "ru": "приближаться" },
+    "exampleVerses": ["2:186", "5:27", "17:34"]
+  },
+  {
+    "id": "root_99",
+    "root": "ف ت ن",
+    "meaning": "fitne, imtihan",
+    "frequency": 60,
+    "derivedForms": [
+      { "arabic": "فَتَنَ", "translation": "fitneye düşürdü", "pattern": "فَعَلَ", "occurrences": 20 },
+      { "arabic": "فِتْنَة", "translation": "fitne", "pattern": "فِعْلَة", "occurrences": 34 }
+    ],
+    "translations": { "en": "to test, trial", "tr": "fitne, imtihan", "ur": "فتنہ", "hi": "फ़ित्ना", "id": "fitnah", "bn": "ফিতনা", "ru": "смута, испытание" },
+    "exampleVerses": ["2:102", "2:191", "8:28"]
+  },
+  {
+    "id": "root_100",
+    "root": "م ث ل",
+    "meaning": "örnek, benzetmek",
+    "frequency": 169,
+    "derivedForms": [
+      { "arabic": "مَثَل", "translation": "örnek, misal", "pattern": "فَعَل", "occurrences": 67 },
+      { "arabic": "مِثْل", "translation": "benzer, gibi", "pattern": "فِعْل", "occurrences": 76 },
+      { "arabic": "أَمْثَال", "translation": "örnekler", "pattern": "أَفْعَال", "occurrences": 15 }
+    ],
+    "translations": { "en": "example, likeness", "tr": "örnek, benzer", "ur": "مثال", "hi": "मिसाल", "id": "contoh, perumpamaan", "bn": "উদাহরণ", "ru": "пример" },
+    "exampleVerses": ["2:17", "2:26", "14:25"]
+  }
+]

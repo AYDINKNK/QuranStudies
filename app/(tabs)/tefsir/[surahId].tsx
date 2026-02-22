@@ -2,7 +2,6 @@ import {
   View,
   Text,
   StyleSheet,
-  useColorScheme,
   ScrollView,
   TouchableOpacity,
   Pressable,
@@ -19,6 +18,9 @@ import { surahs } from "../../../src/data/surahs";
 import { fetchVersesByChapter, Verse, getSurahElmaliliTefsirAsync } from "../../../src/services/quranService";
 import { Ionicons } from "@expo/vector-icons";
 import { useTefsirStore, type TefsirSource } from "../../../src/stores/tefsirStore";
+import { useSettingsStore } from "../../../src/stores/settingsStore";
+import { useAppTheme } from "../../../src/hooks";
+import { useVerseTracking } from "../../../src/hooks/useVerseTracking";
 
 function ToggleButton({
   label,
@@ -73,7 +75,7 @@ function StudyQuranVerseCard({
         </View>
       </View>
 
-      <Text style={[styles.arabicText, { color: theme.text }]} selectable>
+      <Text style={[styles.arabicText, { color: theme.text, fontFamily: theme.arabicFont, fontSize: theme.arabicFontSize, lineHeight: theme.arabicFontSize * 2.2 }]} selectable>
         {verse.textArabic}
       </Text>
 
@@ -102,7 +104,7 @@ function StudyQuranVerseCard({
               Study Quran Commentary
             </Text>
           </View>
-          <Text style={[styles.commentaryText, { color: theme.textSecondary }]} selectable>
+          <Text style={[styles.commentaryText, { color: theme.textSecondary, ...theme.commentaryStyle }]} selectable>
             {verse.commentaryStudyQuran}
           </Text>
         </View>
@@ -189,7 +191,7 @@ function HayratVerseCard({
         </View>
       </View>
 
-      <Text style={[styles.arabicText, { color: theme.text }]} selectable>
+      <Text style={[styles.arabicText, { color: theme.text, fontFamily: theme.arabicFont, fontSize: theme.arabicFontSize, lineHeight: theme.arabicFontSize * 2.2 }]} selectable>
         {verse.textArabic}
       </Text>
 
@@ -217,7 +219,7 @@ function HayratVerseCard({
               <View style={[styles.hayratRefBadge, { backgroundColor: commentaryColor }]}>
                 <Text style={styles.hayratRefText}>({section.num})</Text>
               </View>
-              <Text style={[styles.commentaryText, { color: theme.textSecondary, flex: 1 }]} selectable>
+              <Text style={[styles.commentaryText, { color: theme.textSecondary, flex: 1, ...theme.commentaryStyle }]} selectable>
                 {section.content}
               </Text>
             </View>
@@ -231,7 +233,7 @@ function HayratVerseCard({
               Risale-i Nur Külliyatı
             </Text>
           </View>
-          <Text style={[styles.commentaryText, { color: theme.textSecondary }]} selectable>
+          <Text style={[styles.commentaryText, { color: theme.textSecondary, ...theme.commentaryStyle }]} selectable>
             {verse.commentaryHayrat}
           </Text>
         </View>
@@ -321,6 +323,7 @@ function ElmaliliTefsirCard({
             key={index}
             style={[
               styles.paragraphContainer,
+              { marginBottom: theme.paragraphSpacing },
               highlightParagraph === index && styles.highlightedParagraph,
             ]}
           >
@@ -330,7 +333,7 @@ function ElmaliliTefsirCard({
             <Text
               style={[
                 styles.commentaryText,
-                { color: theme.textSecondary },
+                { color: theme.textSecondary, ...theme.commentaryStyle },
                 highlightParagraph === index && styles.highlightedText,
               ]}
               selectable
@@ -340,6 +343,118 @@ function ElmaliliTefsirCard({
           </View>
         ))}
       </View>
+    </View>
+  );
+}
+
+// Single verse display for Sâbûnî (Safvetü't-Tefâsîr)
+function SabuniVerseCard({
+  verse,
+  theme,
+}: {
+  verse: Verse;
+  theme: any;
+}) {
+  const commentaryColor = "#0D9488"; // Turquoise for Sâbûnî
+
+  return (
+    <View style={[styles.verseCard, { backgroundColor: theme.cardBackground }]}>
+      <View style={styles.verseHeader}>
+        <View style={[styles.verseNumber, { backgroundColor: commentaryColor }]}>
+          <Text style={styles.verseNumberText}>{verse.verseNumber}</Text>
+        </View>
+      </View>
+
+      <Text style={[styles.arabicText, { color: theme.text, fontFamily: theme.arabicFont, fontSize: theme.arabicFontSize, lineHeight: theme.arabicFontSize * 2.2 }]} selectable>
+        {verse.textArabic}
+      </Text>
+
+      {verse.translationTurkishDiyanet && (
+        <View style={styles.translationSection}>
+          <Text style={[styles.translationLabel, { color: commentaryColor }]}>
+            Diyanet Meali
+          </Text>
+          <Text style={[styles.translationText, { color: theme.text }]} selectable>
+            {verse.translationTurkishDiyanet}
+          </Text>
+        </View>
+      )}
+
+      {verse.commentarySabuni ? (
+        <View style={[styles.commentarySection, { borderLeftColor: commentaryColor, backgroundColor: "rgba(13, 148, 136, 0.05)" }]}>
+          <View style={styles.commentaryHeader}>
+            <Ionicons name="book-outline" size={14} color={commentaryColor} />
+            <Text style={[styles.commentaryLabel, { color: commentaryColor }]}>
+              Safvetü't-Tefâsîr - M. Ali es-Sâbûnî
+            </Text>
+          </View>
+          <Text style={[styles.commentaryText, { color: theme.textSecondary, ...theme.commentaryStyle }]} selectable>
+            {verse.commentarySabuni}
+          </Text>
+        </View>
+      ) : (
+        <View style={[styles.noCommentary, { borderLeftColor: theme.border }]}>
+          <Text style={[styles.noCommentaryText, { color: theme.textSecondary }]}>
+            Bu ayet için Sâbûnî tefsiri mevcut değil.
+          </Text>
+        </View>
+      )}
+    </View>
+  );
+}
+
+// Single verse display for İzzet Derveze (et-Tefsîru'l-Hadîs)
+function DerzeveVerseCard({
+  verse,
+  theme,
+}: {
+  verse: Verse;
+  theme: any;
+}) {
+  const commentaryColor = "#4F46E5"; // Indigo for Derveze
+
+  return (
+    <View style={[styles.verseCard, { backgroundColor: theme.cardBackground }]}>
+      <View style={styles.verseHeader}>
+        <View style={[styles.verseNumber, { backgroundColor: commentaryColor }]}>
+          <Text style={styles.verseNumberText}>{verse.verseNumber}</Text>
+        </View>
+      </View>
+
+      <Text style={[styles.arabicText, { color: theme.text, fontFamily: theme.arabicFont, fontSize: theme.arabicFontSize, lineHeight: theme.arabicFontSize * 2.2 }]} selectable>
+        {verse.textArabic}
+      </Text>
+
+      {verse.translationTurkishDiyanet && (
+        <View style={styles.translationSection}>
+          <Text style={[styles.translationLabel, { color: commentaryColor }]}>
+            Diyanet Meali
+          </Text>
+          <Text style={[styles.translationText, { color: theme.text }]} selectable>
+            {verse.translationTurkishDiyanet}
+          </Text>
+        </View>
+      )}
+
+      {verse.commentaryDerveze ? (
+        <View style={[styles.commentarySection, { borderLeftColor: commentaryColor, backgroundColor: "rgba(79, 70, 229, 0.05)" }]}>
+          <View style={styles.commentaryHeader}>
+            <Ionicons name="document-text-outline" size={14} color={commentaryColor} />
+            <Text style={[styles.commentaryLabel, { color: commentaryColor }]}>
+              et-Tefsîru'l-Hadîs - M. İzzet Derveze
+            </Text>
+          </View>
+          <Text style={[styles.commentaryText, { color: theme.textSecondary, ...theme.commentaryStyle }]} selectable>
+            {verse.commentaryDerveze}
+          </Text>
+        </View>
+      ) : (
+        <View style={[styles.noCommentary, { borderLeftColor: theme.border }]}>
+          <Text style={[styles.noCommentaryText, { color: theme.textSecondary }]}>
+            Bu ayet için İzzet Derveze tefsiri mevcut değil.
+          </Text>
+        </View>
+      )}
     </View>
   );
 }
@@ -392,7 +507,7 @@ function KuranYoluVerseCard({
           )}
 
           {/* Arabic Text */}
-          <Text style={[styles.arabicText, { color: theme.text }]} selectable>
+          <Text style={[styles.arabicText, { color: theme.text, fontFamily: theme.arabicFont, fontSize: theme.arabicFontSize, lineHeight: theme.arabicFontSize * 2.2 }]} selectable>
             {verse.textArabic}
           </Text>
 
@@ -413,7 +528,7 @@ function KuranYoluVerseCard({
               {isGrouped && ` (${startVerse}-${endVerse}. ayetler)`}
             </Text>
           </View>
-          <Text style={[styles.commentaryText, { color: theme.textSecondary }]} selectable>
+          <Text style={[styles.commentaryText, { color: theme.textSecondary, ...theme.commentaryStyle }]} selectable>
             {firstVerse.commentaryKuranYolu}
           </Text>
         </View>
@@ -430,8 +545,7 @@ function KuranYoluVerseCard({
 
 export default function TefsirDetailScreen() {
   const { surahId } = useLocalSearchParams<{ surahId: string }>();
-  const colorScheme = useColorScheme();
-  const isDark = colorScheme === "dark";
+  const appTheme = useAppTheme();
 
   const [verses, setVerses] = useState<Verse[]>([]);
   const [loading, setLoading] = useState(true);
@@ -444,9 +558,23 @@ export default function TefsirDetailScreen() {
 
   // Store hooks
   const { saveProgress, getProgress, getProgressForSource } = useTefsirStore();
+  const arabicFont = useSettingsStore((s) => s.arabicFont);
+  const arabicFontSize = useSettingsStore((s) => s.arabicFontSize);
+  const commentaryFontSize = useSettingsStore((s) => s.commentaryFontSize);
+  const commentaryLineHeight = useSettingsStore((s) => s.commentaryLineHeight);
+  const paragraphSpacing = useSettingsStore((s) => s.paragraphSpacing);
+  const readingMaxWidth = useSettingsStore((s) => s.readingMaxWidth);
   const scrollViewRef = useRef<ScrollView>(null);
 
   const surah = surahs.find((s) => s.id === parseInt(surahId || "1"));
+
+  // Verse tracking for reading progress
+  const { onContentScroll: onTrackingScroll } = useVerseTracking({
+    context: "tefsir",
+    surahId: surah?.id || parseInt(surahId || "1"),
+    surahName: surah?.nameTurkish || "",
+    tefsirSource,
+  });
 
   const getPrimaryColor = () => {
     switch (tefsirSource) {
@@ -454,26 +582,31 @@ export default function TefsirDetailScreen() {
       case "studyquran": return "#8B5CF6";
       case "kuranyolu": return "#059669";
       case "hayrat": return "#D97706";
+      case "sabuni": return "#0D9488";
+      case "derveze": return "#4F46E5";
     }
   };
 
-  const theme = isDark
-    ? {
-        background: colors.neutral[900],
-        cardBackground: colors.neutral[800],
-        text: colors.neutral[50],
-        textSecondary: colors.neutral[400],
-        primary: getPrimaryColor(),
-        border: colors.neutral[700],
-      }
-    : {
-        background: colors.neutral[50],
-        cardBackground: colors.neutral[0],
-        text: colors.neutral[900],
-        textSecondary: colors.neutral[600],
-        primary: getPrimaryColor(),
-        border: colors.neutral[200],
-      };
+  // Dynamic commentary text style from settings
+  const commentaryStyle = {
+    fontSize: commentaryFontSize,
+    lineHeight: Math.round(commentaryFontSize * commentaryLineHeight),
+  };
+
+  // Use appTheme colors + augment with tefsir-specific values
+  const theme = {
+    background: appTheme.colors.background,
+    cardBackground: appTheme.colors.cardBackground,
+    cardBackgroundAlt: appTheme.colors.backgroundSecondary,
+    text: appTheme.colors.text,
+    textSecondary: appTheme.colors.textSecondary,
+    primary: getPrimaryColor(),
+    border: appTheme.colors.border,
+    arabicFont,
+    arabicFontSize,
+    commentaryStyle,
+    paragraphSpacing,
+  };
 
   useEffect(() => {
     async function loadVerses() {
@@ -536,6 +669,9 @@ export default function TefsirDetailScreen() {
 
   // Scroll handler - web için debounced
   const handleScroll = useCallback((event: any) => {
+    // Always forward to tracking
+    onTrackingScroll(event);
+
     if (!surah || tefsirSource !== "elmalili" || !elmaliliTefsir) return;
 
     const scrollY = event.nativeEvent.contentOffset.y;
@@ -554,7 +690,7 @@ export default function TefsirDetailScreen() {
       );
       saveProgress(tefsirSource, surah.id, scrollY, Math.max(0, paragraphIndex));
     }, 500);
-  }, [surah?.id, tefsirSource, saveProgress, elmaliliTefsir]);
+  }, [surah?.id, tefsirSource, saveProgress, elmaliliTefsir, onTrackingScroll]);
 
   // Sure seçici fonksiyonu
   const handleSurahSelect = (selectedSurahId: number) => {
@@ -584,6 +720,8 @@ export default function TefsirDetailScreen() {
   const studyQuranCount = verses.filter(v => v.commentaryStudyQuran).length;
   const kuranYoluCount = verses.filter(v => v.commentaryKuranYolu).length;
   const hayratCount = verses.filter(v => v.commentaryHayrat).length;
+  const sabuniCount = verses.filter(v => v.commentarySabuni).length;
+  const derzeveCount = verses.filter(v => v.commentaryDerveze).length;
 
   return (
     <SafeAreaView
@@ -605,45 +743,64 @@ export default function TefsirDetailScreen() {
         </TouchableOpacity>
       </View>
 
-      {/* Tefsir Source Toggle */}
+      {/* Tefsir Source Toggle - 2 rows */}
       <View style={styles.toggleContainer}>
-        <ToggleButton
-          label="Elmalılı"
-          isActive={tefsirSource === "elmalili"}
-          onPress={() => setTefsirSource("elmalili")}
-          activeColor="#2563EB"
-          inactiveColor={theme.textSecondary}
-        />
-        <ToggleButton
-          label={`Study Q. (${studyQuranCount})`}
-          isActive={tefsirSource === "studyquran"}
-          onPress={() => setTefsirSource("studyquran")}
-          activeColor="#8B5CF6"
-          inactiveColor={theme.textSecondary}
-        />
-        <ToggleButton
-          label={`Kur'an Y. (${kuranYoluCount})`}
-          isActive={tefsirSource === "kuranyolu"}
-          onPress={() => setTefsirSource("kuranyolu")}
-          activeColor="#059669"
-          inactiveColor={theme.textSecondary}
-        />
-        <ToggleButton
-          label={`Hayrat (${hayratCount})`}
-          isActive={tefsirSource === "hayrat"}
-          onPress={() => setTefsirSource("hayrat")}
-          activeColor="#D97706"
-          inactiveColor={theme.textSecondary}
-        />
+        <View style={styles.toggleRow}>
+          <ToggleButton
+            label="Elmalılı"
+            isActive={tefsirSource === "elmalili"}
+            onPress={() => setTefsirSource("elmalili")}
+            activeColor="#2563EB"
+            inactiveColor={theme.textSecondary}
+          />
+          <ToggleButton
+            label={`Study Q.`}
+            isActive={tefsirSource === "studyquran"}
+            onPress={() => setTefsirSource("studyquran")}
+            activeColor="#8B5CF6"
+            inactiveColor={theme.textSecondary}
+          />
+          <ToggleButton
+            label={`Kur'an Y.`}
+            isActive={tefsirSource === "kuranyolu"}
+            onPress={() => setTefsirSource("kuranyolu")}
+            activeColor="#059669"
+            inactiveColor={theme.textSecondary}
+          />
+        </View>
+        <View style={styles.toggleRow}>
+          <ToggleButton
+            label={`Hayrat`}
+            isActive={tefsirSource === "hayrat"}
+            onPress={() => setTefsirSource("hayrat")}
+            activeColor="#D97706"
+            inactiveColor={theme.textSecondary}
+          />
+          <ToggleButton
+            label={`Sâbûnî`}
+            isActive={tefsirSource === "sabuni"}
+            onPress={() => setTefsirSource("sabuni")}
+            activeColor="#0D9488"
+            inactiveColor={theme.textSecondary}
+          />
+          <ToggleButton
+            label={`Derveze`}
+            isActive={tefsirSource === "derveze"}
+            onPress={() => setTefsirSource("derveze")}
+            activeColor="#4F46E5"
+            inactiveColor={theme.textSecondary}
+          />
+        </View>
       </View>
 
       <ScrollView
         ref={scrollViewRef}
-        contentContainerStyle={styles.content}
+        contentContainerStyle={[styles.content, { alignItems: "center" }]}
         showsVerticalScrollIndicator={false}
         onScroll={handleScroll}
         scrollEventThrottle={100}
       >
+        <View style={{ width: "100%", maxWidth: readingMaxWidth }}>
         <View
           style={[styles.surahHeader, { backgroundColor: theme.cardBackground }]}
         >
@@ -663,7 +820,11 @@ export default function TefsirDetailScreen() {
               ? "The Study Quran - Seyyed Hossein Nasr"
               : tefsirSource === "kuranyolu"
               ? "Kur'an Yolu Tefsiri - Diyanet İşleri Başkanlığı"
-              : "Hayrat Neşriyat - Risale-i Nur Külliyatı"}
+              : tefsirSource === "hayrat"
+              ? "Hayrat Neşriyat - Risale-i Nur Külliyatı"
+              : tefsirSource === "sabuni"
+              ? "Safvetü't-Tefâsîr - Muhammed Ali es-Sâbûnî"
+              : "et-Tefsîru'l-Hadîs - Muhammed İzzet Derveze"}
           </Text>
         </View>
 
@@ -702,7 +863,7 @@ export default function TefsirDetailScreen() {
                   { backgroundColor: theme.cardBackground },
                 ]}
               >
-                <Text style={[styles.bismillahText, { color: theme.text }]}>
+                <Text style={[styles.bismillahText, { color: theme.text, fontFamily: theme.arabicFont, fontSize: theme.arabicFontSize, lineHeight: theme.arabicFontSize * 2.2 }]}>
                   بِسْمِ ٱللَّهِ ٱلرَّحْمَـٰنِ ٱلرَّحِيمِ
                 </Text>
               </View>
@@ -731,6 +892,24 @@ export default function TefsirDetailScreen() {
               // Hayrat: render each verse individually with Risale-i Nur commentary
               verses.map((verse) => (
                 <HayratVerseCard
+                  key={verse.id}
+                  verse={verse}
+                  theme={theme}
+                />
+              ))
+            ) : tefsirSource === "sabuni" ? (
+              // Sâbûnî: render each verse individually
+              verses.map((verse) => (
+                <SabuniVerseCard
+                  key={verse.id}
+                  verse={verse}
+                  theme={theme}
+                />
+              ))
+            ) : tefsirSource === "derveze" ? (
+              // Derveze: render each verse individually
+              verses.map((verse) => (
+                <DerzeveVerseCard
                   key={verse.id}
                   verse={verse}
                   theme={theme}
@@ -808,6 +987,7 @@ export default function TefsirDetailScreen() {
           ) : (
             <View style={styles.navPlaceholder} />
           )}
+        </View>
         </View>
       </ScrollView>
 
@@ -890,14 +1070,18 @@ const styles = StyleSheet.create({
     fontWeight: "500",
   },
   toggleContainer: {
+    paddingHorizontal: spacing.lg,
+    paddingTop: spacing.xs,
+    paddingBottom: spacing.sm,
+    gap: spacing.xs,
+  },
+  toggleRow: {
     flexDirection: "row",
     gap: spacing.sm,
-    paddingHorizontal: spacing.lg,
-    paddingVertical: spacing.sm,
   },
   toggleButton: {
     flex: 1,
-    paddingHorizontal: spacing.md,
+    paddingHorizontal: spacing.sm,
     paddingVertical: spacing.sm,
     borderRadius: 8,
     alignItems: "center",
@@ -1015,11 +1199,8 @@ const styles = StyleSheet.create({
     fontWeight: "600",
   },
   arabicText: {
-    fontSize: 24,
-    lineHeight: 44,
     textAlign: "right",
     marginBottom: spacing.sm,
-    fontFamily: "System",
   },
   transliterationText: {
     fontSize: 16,
@@ -1061,8 +1242,8 @@ const styles = StyleSheet.create({
     fontWeight: "600",
   },
   commentaryText: {
-    fontSize: 17,
-    lineHeight: 28,
+    fontSize: 18,
+    lineHeight: 32,
     textAlign: "justify",
   },
   tefsirInfoText: {
